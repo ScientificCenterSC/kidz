@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مغامرة الحروف | تعليم الحروف العربية للأطفال</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Cairo', 'Tajawal', sans-serif;
+      --font-letter: 'Amiri', 'Cairo', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 50%, #FCE7F3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1E293B;
+    }
+
+    /* Animated Cartoon Clouds Background */
+    .bg-clouds {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0 42px, transparent 43px),
+        radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.85) 0 54px, transparent 55px),
+        radial-gradient(circle at 21% 18%, rgba(255, 255, 255, 0.85) 0 38px, transparent 39px),
+        radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.8) 0 36px, transparent 37px),
+        radial-gradient(circle at 87% 10%, rgba(255, 255, 255, 0.8) 0 48px, transparent 49px),
+        radial-gradient(circle at 91% 12%, rgba(255, 255, 255, 0.8) 0 34px, transparent 35px);
+    }
+
+    /* Chunky 3D Kid-Friendly Tactile Buttons */
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .btn-3d:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2) !important;
+    }
+    .btn-3d:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      box-shadow: 0 6px 0 #B45309, 0 10px 20px rgba(245, 158, 11, 0.35);
+      color: #451A03;
+    }
+    .btn-sky {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      box-shadow: 0 6px 0 #0369A1, 0 10px 20px rgba(2, 132, 199, 0.35);
+      color: #FFFFFF;
+    }
+    .btn-emerald {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 6px 0 #047857, 0 10px 20px rgba(16, 185, 129, 0.35);
+      color: #FFFFFF;
+    }
+    .btn-pink {
+      background: linear-gradient(180deg, #F472B6 0%, #EC4899 100%);
+      box-shadow: 0 6px 0 #BE185D, 0 10px 20px rgba(236, 72, 153, 0.35);
+      color: #FFFFFF;
+    }
+    .btn-purple {
+      background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+      box-shadow: 0 6px 0 #5B21B6, 0 10px 20px rgba(124, 58, 237, 0.35);
+      color: #FFFFFF;
+    }
+    .btn-orange {
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      box-shadow: 0 6px 0 #9A3412, 0 10px 20px rgba(234, 88, 12, 0.35);
+      color: #FFFFFF;
+    }
+
+    /* Arabic Typography Styling */
+    .arabic-hero-letter {
+      font-family: var(--font-letter);
+      line-height: 1.25;
+      text-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+    .animate-wiggle {
+      animation: wiggle 0.5s ease-in-out;
+    }
+
+    /* Canvas Container */
+    #tracing-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Confetti Particle */
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg) scale(0.5); opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #38BDF8; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-clouds selection:bg-amber-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo & Home Button -->
+      <button onclick="navigateTo('home')" class="btn-3d flex items-center gap-2.5 bg-gradient-to-l from-amber-400 to-yellow-300 px-3.5 py-2 rounded-2xl border-2 border-amber-500 shadow">
+        <span class="text-2xl sm:text-3xl">🦉</span>
+        <div class="text-right">
+          <div class="font-black text-base sm:text-xl text-amber-950 leading-tight">مغامرة الحروف</div>
+          <div class="text-[11px] sm:text-xs font-bold text-amber-800 hidden sm:block">تعلّم والعب مع الحكيم</div>
+        </div>
+      </button>
+
+      <!-- Child Profile & Live Stats -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Stars Pill -->
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl shadow-inner" title="النجوم المكتسبة">
+          <span class="text-lg sm:text-xl">⭐</span>
+          <span id="header-stars" class="font-black text-amber-800 text-sm sm:text-lg">0</span>
+        </div>
+
+        <!-- Points Pill -->
+        <div class="flex items-center gap-1.5 bg-emerald-100 border-2 border-emerald-300 px-3 py-1.5 rounded-2xl shadow-inner" title="النقاط">
+          <span class="text-lg sm:text-xl">💎</span>
+          <span id="header-points" class="font-black text-emerald-800 text-sm sm:text-lg">0</span>
+        </div>
+
+        <!-- Child Avatar Profile Button -->
+        <button onclick="openProfileModal()" class="btn-3d flex items-center gap-2 bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 px-3 py-1.5 rounded-2xl">
+          <span id="header-avatar" class="text-2xl">🦁</span>
+          <span id="header-name" class="font-extrabold text-sky-900 text-sm sm:text-base max-w-[90px] truncate">البطل</span>
+          <span class="text-xs text-sky-600">✏️</span>
+        </button>
+
+        <!-- Parent Gate Button -->
+        <button onclick="openParentGate()" class="btn-3d bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 p-2 rounded-2xl text-slate-700" title="لوحة ولي الأمر">
+          <span class="text-lg sm:text-xl">🔒</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ENCOURAGEMENT TOAST / BANNER -->
+  <div id="encouragement-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+    <div class="bg-white border-4 border-amber-400 shadow-2xl rounded-3xl px-6 py-3.5 flex items-center gap-3 animate-pop">
+      <span id="banner-icon" class="text-3xl sm:text-4xl">🌟</span>
+      <span id="banner-text" class="font-black text-lg sm:text-2xl text-slate-800">ممتاز يا بطل!</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app-container" class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-24">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- CHILD PROFILE MODAL -->
+  <div id="profile-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white border-4 border-sky-400 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-black text-sky-900 flex items-center gap-2">
+          <span>🎨</span> بطاقة البطل الصغير
+        </h2>
+        <button onclick="closeProfileModal()" class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 font-black text-xl hover:bg-rose-200">✕</button>
+      </div>
+
+      <label class="block font-extrabold text-slate-700 mb-2 text-lg">ما اسمك يا بطل؟</label>
+      <input id="profile-name-input" type="text" maxlength="18" placeholder="اكتب اسمك هنا..."
+        class="w-full text-xl font-bold px-4 py-3 rounded-2xl border-3 border-sky-300 focus:border-sky-500 focus:outline-none bg-sky-50 mb-5 text-slate-800" />
+
+      <label class="block font-extrabold text-slate-700 mb-2 text-lg">اختر صورتك الكرتونية:</label>
+      <div id="avatar-grid" class="grid grid-cols-4 gap-3 mb-6">
+        <!-- Avatars injected by JS -->
+      </div>
+
+      <button onclick="saveProfile()" class="btn-3d btn-emerald w-full py-3.5 rounded-2xl font-black text-xl">
+        حفظ وانطلق! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- PARENT GATE MODAL -->
+  <div id="parent-gate-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white border-4 border-slate-400 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop text-center">
+      <div class="text-5xl mb-2">🛡️</div>
+      <h2 class="text-2xl font-black text-slate-800 mb-1">بوابة ولي الأمر</h2>
+      <p class="text-slate-600 font-bold text-sm mb-4">يرجى حل المسألة البسيطة للدخول إلى لوحة المتابعة:</p>
+
+      <div id="parent-math-question" class="text-3xl font-black text-sky-700 bg-sky-50 border-2 border-sky-200 py-3 rounded-2xl mb-4" dir="ltr">
+        8 + 7 = ?
+      </div>
+
+      <input id="parent-math-input" type="number" placeholder="الإجابة"
+        class="w-full text-center text-2xl font-black px-4 py-2.5 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none mb-2" />
+      <p id="parent-gate-error" class="text-rose-600 font-bold text-sm h-5 mb-3"></p>
+
+      <div class="flex gap-3">
+        <button onclick="closeParentGate()" class="btn-3d bg-slate-200 text-slate-700 flex-1 py-3 rounded-2xl font-extrabold">إلغاء</button>
+        <button onclick="verifyParentGate()" class="btn-3d btn-sky flex-1 py-3 rounded-2xl font-extrabold">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. COMPLETE ARABIC ALPHABET DATASET (ALL 28 LETTERS IN EXACT ORDER)
+     * Includes: letter, name, phonetic sound, main word, emoji, secondary word,
+     * letter forms (isolated, initial, medial, final) + form example words,
+     * stroke hints for kids, and similar letter group IDs.
+     *************************************************************************/
+    const ARABIC_LETTERS = [
+      {
+        id: 0, char: 'أ', name: 'أَلِف', sound: 'أَ', soundText: 'أَ .. أَسَد',
+        word: 'أَسَد', emoji: '🦁', word2: 'أَرْنَب', emoji2: '🐰',
+        forms: { isolated: 'أ', initial: 'أَ', medial: 'ـأ', final: 'ـأ' },
+        formWords: { isolated: 'أَسَد', initial: 'أَمِير', medial: 'فَأْر', final: 'قَرَأَ' },
+        strokes: 'ارسم عصا مستقيمة من الأعلى إلى الأسفل، ثم ارسم الهمزة فوقها.',
+        similarGroup: 'alif', color: 'from-amber-400 to-orange-500'
+      },
+      {
+        id: 1, char: 'ب', name: 'بَاء', sound: 'بَ', soundText: 'بَ .. بَطَّة',
+        word: 'بَطَّة', emoji: '🦆', word2: 'بَيْت', emoji2: '🏠',
+        forms: { isolated: 'ب', initial: 'بـ', medial: 'ـبـ', final: 'ـب' },
+        formWords: { isolated: 'بَاب', initial: 'بَطَّة', medial: 'حَبْل', final: 'كَلْب' },
+        strokes: 'ابدأ من اليمين وارسم صحناً واسعاً إلى اليسار، وضع نقطة واحدة تحته.',
+        similarGroup: 'ba_ta_tha', color: 'from-sky-400 to-blue-500'
+      },
+      {
+        id: 2, char: 'ت', name: 'تَاء', sound: 'تَ', soundText: 'تَ .. تُفَّاحَة',
+        word: 'تُفَّاحَة', emoji: '🍎', word2: 'تَاج', emoji2: '👑',
+        forms: { isolated: 'ت', initial: 'تـ', medial: 'ـتـ', final: 'ـت' },
+        formWords: { isolated: 'تُوت', initial: 'تُفَّاحَة', medial: 'كِتَاب', final: 'بَيْت' },
+        strokes: 'ارسم صحناً مثل الباء من اليمين لليسار، وضع نقطتين جميلتين بداخله.',
+        similarGroup: 'ba_ta_tha', color: 'from-rose-400 to-red-500'
+      },
+      {
+        id: 3, char: 'ث', name: 'ثَاء', sound: 'ثَ', soundText: 'ثَ .. ثَعْلَب',
+        word: 'ثَعْلَب', emoji: '🦊', word2: 'ثَلْج', emoji2: '❄️',
+        forms: { isolated: 'ث', initial: 'ثـ', medial: 'ـثـ', final: 'ـث' },
+        formWords: { isolated: 'ثَوْب', initial: 'ثَعْلَب', medial: 'مُثَلَّث', final: 'بَحْث' },
+        strokes: 'ارسم صحناً من اليمين لليسار، وضع ثلاث نقاط فوقه على شكل مثلث.',
+        similarGroup: 'ba_ta_tha', color: 'from-orange-400 to-amber-600'
+      },
+      {
+        id: 4, char: 'ج', name: 'جِيم', sound: 'جَ', soundText: 'جَ .. جَمَل',
+        word: 'جَمَل', emoji: '🐪', word2: 'جَزَر', emoji2: '🥕',
+        forms: { isolated: 'ج', initial: 'جـ', medial: 'ـجـ', final: 'ـج' },
+        formWords: { isolated: 'تَاج', initial: 'جَمَل', medial: 'شَجَرَة', final: 'ثَلْج' },
+        strokes: 'ارسم خطاً مائلاً في الأعلى ثم نصف دائرة كبيرة، وضع نقطة في بطنها.',
+        similarGroup: 'jim_ha_kha', color: 'from-emerald-400 to-teal-600'
+      },
+      {
+        id: 5, char: 'ح', name: 'حَاء', sound: 'حَ', soundText: 'حَ .. حِصَان',
+        word: 'حِصَان', emoji: '🐴', word2: 'حُوت', emoji2: '🐋',
+        forms: { isolated: 'ح', initial: 'حـ', medial: 'ـحـ', final: 'ـح' },
+        formWords: { isolated: 'تُفَّاح', initial: 'حِصَان', medial: 'بَحْر', final: 'مِلْح' },
+        strokes: 'ارسم خطاً مائلاً في الأعلى ثم نصف دائرة كبيرة بدون أي نقاط.',
+        similarGroup: 'jim_ha_kha', color: 'from-cyan-400 to-sky-600'
+      },
+      {
+        id: 6, char: 'خ', name: 'خَاء', sound: 'خَ', soundText: 'خَ .. خَرُوف',
+        word: 'خَرُوف', emoji: '🐑', word2: 'خُبْز', emoji2: '🍞',
+        forms: { isolated: 'خ', initial: 'خـ', medial: 'ـخـ', final: 'ـخ' },
+        formWords: { isolated: 'خَوْخ', initial: 'خَرُوف', medial: 'نَخْلَة', final: 'بِطِّيخ' },
+        strokes: 'مثل الجيم والحاء تماماً، ولكن ضع نقطة واحدة فوق رأسها.',
+        similarGroup: 'jim_ha_kha', color: 'from-purple-400 to-indigo-600'
+      },
+      {
+        id: 7, char: 'د', name: 'دَال', sound: 'دَ', soundText: 'دَ .. دِيك',
+        word: 'دِيك', emoji: '🐓', word2: 'دُبّ', emoji2: '🐻',
+        forms: { isolated: 'د', initial: 'د', medial: 'ـد', final: 'ـد' },
+        formWords: { isolated: 'دِيك', initial: 'دُبّ', medial: 'مَدْرَسَة', final: 'يَد' },
+        strokes: 'ارسم خطاً مائلاً إلى اليسار ثم خطاً أفقياً على السطر بدون نقاط.',
+        similarGroup: 'dal_dhal', color: 'from-lime-400 to-green-600'
+      },
+      {
+        id: 8, char: 'ذ', name: 'ذَال', sound: 'ذَ', soundText: 'ذَ .. ذُرَة',
+        word: 'ذُرَة', emoji: '🌽', word2: 'ذِئْب', emoji2: '🐺',
+        forms: { isolated: 'ذ', initial: 'ذ', medial: 'ـذ', final: 'ـذ' },
+        formWords: { isolated: 'ذُرَة', initial: 'ذَهَب', medial: 'حِذَاء', final: 'قُنْفُذ' },
+        strokes: 'ارسم شكل الدال، وضع فوقه نقطة واحدة.',
+        similarGroup: 'dal_dhal', color: 'from-yellow-400 to-amber-500'
+      },
+      {
+        id: 9, char: 'ر', name: 'رَاء', sound: 'رَ', soundText: 'رَ .. رُمَّان',
+        word: 'رُمَّان', emoji: '🍎', word2: 'رِيشَة', emoji2: '🪶',
+        forms: { isolated: 'ر', initial: 'ر', medial: 'ـر', final: 'ـر' },
+        formWords: { isolated: 'رُمَّان', initial: 'رَجُل', medial: 'كُرْسِي', final: 'قَمَر' },
+        strokes: 'انزل بخط مقوس ناعم تحت السطر مثل الهلال الصغير.',
+        similarGroup: 'ra_zay', color: 'from-pink-400 to-rose-600'
+      },
+      {
+        id: 10, char: 'ز', name: 'زَاي', sound: 'زَ', soundText: 'زَ .. زَرَافَة',
+        word: 'زَرَافَة', emoji: '🦒', word2: 'زَهْرَة', emoji2: '🌻',
+        forms: { isolated: 'ز', initial: 'ز', medial: 'ـز', final: 'ـز' },
+        formWords: { isolated: 'زَرَافَة', initial: 'زَهْرَة', medial: 'مِيزَان', final: 'مَوْز' },
+        strokes: 'ارسم هلال الراء الناعم تحت السطر، وضع فوقه نقطة واحدة.',
+        similarGroup: 'ra_zay', color: 'from-amber-400 to-yellow-600'
+      },
+      {
+        id: 11, char: 'س', name: 'سِين', sound: 'سَ', soundText: 'سَ .. سَمَكَة',
+        word: 'سَمَكَة', emoji: '🐟', word2: 'سَيَّارَة', emoji2: '🚗',
+        forms: { isolated: 'س', initial: 'سـ', medial: 'ـسـ', final: 'ـس' },
+        formWords: { isolated: 'سَمَكَة', initial: 'سَيَّارَة', medial: 'عَسَل', final: 'شَمْس' },
+        strokes: 'ارسم ثلاث أسنان صغيرة ثم صحناً كبيراً ينزل تحت السطر.',
+        similarGroup: 'sin_shin', color: 'from-blue-400 to-indigo-500'
+      },
+      {
+        id: 12, char: 'ش', name: 'شِين', sound: 'شَ', soundText: 'شَ .. شَمْس',
+        word: 'شَمْس', emoji: '☀️', word2: 'شَجَرَة', emoji2: '🌳',
+        forms: { isolated: 'ش', initial: 'شـ', medial: 'ـشـ', final: 'ـش' },
+        formWords: { isolated: 'شَمْس', initial: 'شَجَرَة', medial: 'عُشْب', final: 'عُشّ' },
+        strokes: 'ارسم ثلاث أسنان وصحناً مثل السين، وضع ثلاث نقاط فوق الأسنان.',
+        similarGroup: 'sin_shin', color: 'from-orange-400 to-yellow-500'
+      },
+      {
+        id: 13, char: 'ص', name: 'صَاد', sound: 'صَ', soundText: 'صَ .. صَقْر',
+        word: 'صَقْر', emoji: '🦅', word2: 'صَارُوخ', emoji2: '🚀',
+        forms: { isolated: 'ص', initial: 'صـ', medial: 'ـصـ', final: 'ـص' },
+        formWords: { isolated: 'صَقْر', initial: 'صَارُوخ', medial: 'عُصْفُور', final: 'مِقَصّ' },
+        strokes: 'ارسم قبة بيضاوية مغلقة على السطر ثم صحناً كبيراً ينزل تحت السطر.',
+        similarGroup: 'sad_dad', color: 'from-teal-400 to-emerald-600'
+      },
+      {
+        id: 14, char: 'ض', name: 'ضَاد', sound: 'ضَ', soundText: 'ضَ .. ضِفْدَع',
+        word: 'ضِفْدَع', emoji: '🐸', word2: 'ضِرْس', emoji2: '🦷',
+        forms: { isolated: 'ض', initial: 'ضـ', medial: 'ـضـ', final: 'ـض' },
+        formWords: { isolated: 'ضِفْدَع', initial: 'ضَوْء', medial: 'أَخْضَر', final: 'بَيْض' },
+        strokes: 'ارسم شكل الصاد تماماً، وضع نقطة واحدة فوق القبة.',
+        similarGroup: 'sad_dad', color: 'from-green-400 to-emerald-600'
+      },
+      {
+        id: 15, char: 'ط', name: 'طَاء', sound: 'طَ', soundText: 'طَ .. طَائِرَة',
+        word: 'طَائِرَة', emoji: '✈️', word2: 'طَبْل', emoji2: '🥁',
+        forms: { isolated: 'ط', initial: 'طـ', medial: 'ـطـ', final: 'ـط' },
+        formWords: { isolated: 'طَائِرَة', initial: 'طَبْل', medial: 'بَطَّة', final: 'قِطّ' },
+        strokes: 'ارسم قبة على السطر ثم أنزل عليها عصا مستقيمة من الأعلى.',
+        similarGroup: 'ta_za', color: 'from-sky-400 to-cyan-600'
+      },
+      {
+        id: 16, char: 'ظ', name: 'ظَاء', sound: 'ظَ', soundText: 'ظَ .. ظَرْف',
+        word: 'ظَرْف', emoji: '✉️', word2: 'ظَبْي', emoji2: '🦌',
+        forms: { isolated: 'ظ', initial: 'ظـ', medial: 'ـظـ', final: 'ـظ' },
+        formWords: { isolated: 'ظَرْف', initial: 'ظِلّ', medial: 'نَظَّارَة', final: 'حَافِظ' },
+        strokes: 'ارسم شكل الطاء بعصاها المستقيمة، وضع نقطة واحدة بجانب العصا.',
+        similarGroup: 'ta_za', color: 'from-violet-400 to-purple-600'
+      },
+      {
+        id: 17, char: 'ع', name: 'عَيْن', sound: 'عَ', soundText: 'عَ .. عُصْفُور',
+        word: 'عُصْفُور', emoji: '🐦', word2: 'عِنَب', emoji2: '🍇',
+        forms: { isolated: 'ع', initial: 'عـ', medial: 'ـعـ', final: 'ـع' },
+        formWords: { isolated: 'عُصْفُور', initial: 'عِنَب', medial: 'ثَعْلَب', final: 'ضِفْدَع' },
+        strokes: 'ارسم نصف دائرة صغيرة في الأعلى متصلة بنصف دائرة كبيرة في الأسفل.',
+        similarGroup: 'ayn_ghayn', color: 'from-indigo-400 to-blue-600'
+      },
+      {
+        id: 18, char: 'غ', name: 'غَيْن', sound: 'غَ', soundText: 'غَ .. غَزَال',
+        word: 'غَزَال', emoji: '🦌', word2: 'غَيْمَة', emoji2: '☁️',
+        forms: { isolated: 'غ', initial: 'غـ', medial: 'ـغـ', final: 'ـغ' },
+        formWords: { isolated: 'غَزَال', initial: 'غَيْمَة', medial: 'بَبَّغَاء', final: 'صَمْغ' },
+        strokes: 'ارسم شكل العين تماماً، وضع نقطة واحدة فوق رأسها.',
+        similarGroup: 'ayn_ghayn', color: 'from-fuchsia-400 to-pink-600'
+      },
+      {
+        id: 19, char: 'ف', name: 'فَاء', sound: 'فَ', soundText: 'فَ .. فِيل',
+        word: 'فِيل', emoji: '🐘', word2: 'فَرَاشَة', emoji2: '🦋',
+        forms: { isolated: 'ف', initial: 'فـ', medial: 'ـفـ', final: 'ـف' },
+        formWords: { isolated: 'فِيل', initial: 'فَرَاشَة', medial: 'تُفَّاحَة', final: 'ظَرْف' },
+        strokes: 'ارسم دائرة صغيرة برقبة قصيرة ثم طبقاً أفقياً، وضع نقطة فوق الدائرة.',
+        similarGroup: 'fa_qaf', color: 'from-cyan-400 to-blue-600'
+      },
+      {
+        id: 20, char: 'ق', name: 'قَاف', sound: 'قَ', soundText: 'قَ .. قَلَم',
+        word: 'قَلَم', emoji: '✏️', word2: 'قَمَر', emoji2: '🌙',
+        forms: { isolated: 'ق', initial: 'قـ', medial: 'ـقـ', final: 'ـق' },
+        formWords: { isolated: 'قَلَم', initial: 'قَمَر', medial: 'صَقْر', final: 'طَبَق' },
+        strokes: 'ارسم دائرة صغيرة ثم صحناً عميقاً ينزل تحت السطر، وضع نقطتين فوقها.',
+        similarGroup: 'fa_qaf', color: 'from-amber-400 to-orange-600'
+      },
+      {
+        id: 21, char: 'ك', name: 'كَاف', sound: 'كَ', soundText: 'كَ .. كَلْب',
+        word: 'كَلْب', emoji: '🐶', word2: 'كُرَة', emoji2: '⚽',
+        forms: { isolated: 'ك', initial: 'كـ', medial: 'ـكـ', final: 'ـك' },
+        formWords: { isolated: 'كَلْب', initial: 'كُرَة', medial: 'سَمَكَة', final: 'دِيك' },
+        strokes: 'انزل بخط مستقيم ثم اتجه يساراً على السطر، وضع همزة صغيرة بداخله.',
+        similarGroup: 'unique', color: 'from-rose-400 to-pink-600'
+      },
+      {
+        id: 22, char: 'ل', name: 'لَام', sound: 'لَ', soundText: 'لَ .. لَيْمُون',
+        word: 'لَيْمُون', emoji: '🍋', word2: 'لُعْبَة', emoji2: '🧸',
+        forms: { isolated: 'ل', initial: 'لـ', medial: 'ـلـ', final: 'ـل' },
+        formWords: { isolated: 'لَيْمُون', initial: 'لُعْبَة', medial: 'قَلَم', final: 'جَمَل' },
+        strokes: 'انزل بعصا طويلة من الأعلى ولفّها كالمظلة تحت السطر.',
+        similarGroup: 'unique', color: 'from-yellow-400 to-lime-600'
+      },
+      {
+        id: 23, char: 'م', name: 'مِيم', sound: 'مَ', soundText: 'مَ .. مَوْز',
+        word: 'مَوْز', emoji: '🍌', word2: 'مِفْتَاح', emoji2: '🔑',
+        forms: { isolated: 'م', initial: 'مـ', medial: 'ـمـ', final: 'ـم' },
+        formWords: { isolated: 'مَوْز', initial: 'مِفْتَاح', medial: 'شَمْس', final: 'قَلَم' },
+        strokes: 'ارسم دائرة صغيرة ثم اسحب خطاً يساراً وانزل به إلى الأسفل.',
+        similarGroup: 'unique', color: 'from-emerald-400 to-green-600'
+      },
+      {
+        id: 24, char: 'ن', name: 'نُون', sound: 'نَ', soundText: 'نَ .. نَحْلَة',
+        word: 'نَحْلَة', emoji: '🐝', word2: 'نَجْمَة', emoji2: '⭐',
+        forms: { isolated: 'ن', initial: 'نـ', medial: 'ـنـ', final: 'ـن' },
+        formWords: { isolated: 'نَحْلَة', initial: 'نَجْمَة', medial: 'عِنَب', final: 'لَيْمُون' },
+        strokes: 'ارسم صحناً عميقاً ينزل تحت السطر، وضع نقطة واحدة في وسطه.',
+        similarGroup: 'unique', color: 'from-amber-400 to-yellow-500'
+      },
+      {
+        id: 25, char: 'هـ', name: 'هَاء', sound: 'هَ', soundText: 'هَ .. هَرَم',
+        word: 'هَرَم', emoji: '⛺', word2: 'هِلَال', emoji2: '🌙',
+        forms: { isolated: 'ه', initial: 'هـ', medial: 'ـهـ', final: 'ـه' },
+        formWords: { isolated: 'هَرَم', initial: 'هِلَال', medial: 'زَهْرَة', final: 'وَجْه' },
+        strokes: 'ارسم قبة كبيرة وبداخلها دائرة صغيرة جميلة.',
+        similarGroup: 'unique', color: 'from-purple-400 to-violet-600'
+      },
+      {
+        id: 26, char: 'و', name: 'وَاو', sound: 'وَ', soundText: 'وَ .. وَرْدَة',
+        word: 'وَرْدَة', emoji: '🌹', word2: 'وَلَد', emoji2: '👦',
+        forms: { isolated: 'و', initial: 'و', medial: 'ـو', final: 'ـو' },
+        formWords: { isolated: 'وَرْدَة', initial: 'وَلَد', medial: 'مَوْز', final: 'دَلْو' },
+        strokes: 'ارسم دائرة صغيرة على السطر ثم انزل بذيل مقوس تحت السطر.',
+        similarGroup: 'unique', color: 'from-pink-400 to-rose-500'
+      },
+      {
+        id: 27, char: 'ي', name: 'يَاء', sound: 'يَ', soundText: 'يَ .. يَد',
+        word: 'يَد', emoji: '✋', word2: 'يَقْطِين', emoji2: '🎃',
+        forms: { isolated: 'ي', initial: 'يـ', medial: 'ـيـ', final: 'ـي' },
+        formWords: { isolated: 'يَد', initial: 'يَقْطِين', medial: 'فِيل', final: 'كُرْسِي' },
+        strokes: 'ارسم رأس بطة مقوساً ينزل تحت السطر، وضع نقطتين تحته.',
+        similarGroup: 'unique', color: 'from-sky-400 to-indigo-600'
+      }
+    ];
+
+    /* 3-Letter Words for Game 5 (Arrange Letters) & Game 7 (Missing Letter) */
+    const SIMPLE_WORDS = [
+      { word: 'أسد', letters: ['أ', 'س', 'د'], emoji: '🦁', hint: 'ملك الغابة' },
+      { word: 'جمل', letters: ['ج', 'م', 'ل'], emoji: '🐪', hint: 'سفينة الصحراء' },
+      { word: 'قلم', letters: ['ق', 'ل', 'م'], emoji: '✏️', hint: 'نكتب به' },
+      { word: 'شمس', letters: ['ش', 'م', 'س'], emoji: '☀️', hint: 'تضيء في النهار' },
+      { word: 'قمر', letters: ['ق', 'م', 'ر'], emoji: '🌙', hint: 'يظهر في الليل' },
+      { word: 'نمر', letters: ['ن', 'م', 'ر'], emoji: '🐯', hint: 'حيوان مخطط سريع' },
+      { word: 'كلب', letters: ['ك', 'ل', 'ب'], emoji: '🐶', hint: 'حيوان أليف وفيّ' },
+      { word: 'موز', letters: ['م', 'و', 'ز'], emoji: '🍌', hint: 'فاكهة صفراء لذيذة' },
+      { word: 'عنب', letters: ['ع', 'ن', 'ب'], emoji: '🍇', hint: 'فاكهة عنقودية' },
+      { word: 'بيت', letters: ['ب', 'ي', 'ت'], emoji: '🏠', hint: 'نسكن فيه' },
+      { word: 'ديك', letters: ['د', 'ي', 'ك'], emoji: '🐓', hint: 'يصيح في الصباح' },
+      { word: 'فيل', letters: ['ف', 'ي', 'ل'], emoji: '🐘', hint: 'له خرطوم طويل' }
+    ];
+
+    /* 6 Progressive Educational Levels */
+    const EDUCATIONAL_LEVELS = [
+      {
+        id: 1,
+        title: 'المستوى الأول: أ إلى خ',
+        subtitle: 'البداية الممتعة مع أول 7 حروف',
+        icon: '🌱',
+        color: 'from-emerald-400 to-teal-500',
+        letterIndices: [0, 1, 2, 3, 4, 5, 6],
+        type: 'letters'
+      },
+      {
+        id: 2,
+        title: 'المستوى الثاني: د إلى ض',
+        subtitle: 'رحلة المغامرة مع 8 حروف جديدة',
+        icon: '🚀',
+        color: 'from-sky-400 to-blue-600',
+        letterIndices: [7, 8, 9, 10, 11, 12, 13, 14],
+        type: 'letters'
+      },
+      {
+        id: 3,
+        title: 'المستوى الثالث: ط إلى ي',
+        subtitle: 'إتقان بقية الحروف الهجائية الـ13',
+        icon: '👑',
+        color: 'from-amber-400 to-orange-500',
+        letterIndices: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+        type: 'letters'
+      },
+      {
+        id: 4,
+        title: 'المستوى الرابع: مراجعة شاملة',
+        subtitle: 'تحدي جميع الحروف الـ28 معاً',
+        icon: '🌟',
+        color: 'from-purple-400 to-indigo-600',
+        letterIndices: Array.from({ length: 28 }, (_, i) => i),
+        type: 'review_all'
+      },
+      {
+        id: 5,
+        title: 'المستوى الخامس: الحروف المتشابهة',
+        subtitle: 'التمييز الذكي بالنقاط (ب ت ث / ج ح خ...)',
+        icon: '🔍',
+        color: 'from-pink-400 to-rose-600',
+        letterIndices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+        type: 'similar'
+      },
+      {
+        id: 6,
+        title: 'المستوى السادس: الحروف في الكلمات',
+        subtitle: 'اكتشف شكل الحرف في أول ووسط وآخر الكلمة',
+        icon: '🏆',
+        color: 'from-yellow-400 to-amber-600',
+        letterIndices: Array.from({ length: 28 }, (_, i) => i),
+        type: 'word_forms'
+      }
+    ];
+
+    /* Achievement Badges */
+    const BADGES = [
+      { id: 'first_star', title: 'أول نجمة', desc: 'حصلت على أول نجمة في رحلة التعلم', icon: '⭐', check: s => s.stars >= 1 },
+      { id: 'level1_hero', title: 'بطل البداية', desc: 'أتممت المستوى الأول بنجاح', icon: '🌱', check: s => s.unlockedLevels.includes(2) },
+      { id: 'writer_artist', title: 'فنان الكتابة', desc: 'تدرّبت على كتابة 5 حروف أو أكثر', icon: '✍️', check: s => s.tracedLetters.length >= 5 },
+      { id: 'half_alphabet', title: 'مستكشف نصف الأبجدية', desc: 'تعلّمت 14 حرفاً عربياً', icon: '🧭', check: s => s.learnedLetters.length >= 14 },
+      { id: 'game_champion', title: 'بطل الألعاب', desc: 'جمعت 100 نقطة من الألعاب التعليمية', icon: '🎮', check: s => s.points >= 100 },
+      { id: 'alphabet_master', title: 'عبقري الحروف الـ28', desc: 'تعلّمت جميع الحروف العربية الـ28!', icon: '👑', check: s => s.learnedLetters.length >= 28 }
+    ];
+
+    const AVATARS = ['🦁', '🐰', '🦊', '🐼', '🦄', '🚀', '🐱', '🐶'];
+
+    const PRAISE_PHRASES = [
+      'ممتاز يا بطل! 🌟',
+      'أحسنت، أنت شاطر جداً! 🎉',
+      'رائع يا نجم العربية! ✨',
+      'إجابة عبقرية! 🏆',
+      'يا سلام عليك، مبدع! 🚀'
+    ];
+
+    const GENTLE_RETRY_PHRASES = [
+      'حاول مرة تانية، أنت تقدر! 💪',
+      'قريب جداً! جرّب مرة أخرى يا بطل 🌈',
+      'لا بأس، كلنا نتعلم! اختر مرة ثانية 🌟'
+    ];
+
+    /*************************************************************************
+     * 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY = 'arabic_kids_alphabet_v1';
+
+    const DEFAULT_STATE = {
+      childName: 'البطل الصغير',
+      avatar: '🦁',
+      stars: 0,
+      points: 0,
+      learnedLetters: [],     // array of letter IDs (0..27)
+      tracedLetters: [],      // array of letter IDs traced
+      mistakeLetters: {},     // { letterId: count }
+      unlockedLevels: [1],    // unlocked level IDs
+      completedLevels: [],    // completed level IDs
+      gameScores: [],         // recent quiz/game history
+      studySeconds: 0         // tracked active learning time
+    };
+
+    let state = loadState();
+    let currentView = 'home';
+    let selectedLetterIdx = 0;
+    let activeLetterTab = 'learn'; // 'learn' | 'forms' | 'write'
+    let parentMathAnswer = 12;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE, ...parsed };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+      updateHeaderUI();
+    }
+
+    /* Live Study Timer */
+    setInterval(() => {
+      if (!document.hidden) {
+        state.studySeconds = (state.studySeconds || 0) + 1;
+        if (state.studySeconds % 10 === 0) {
+          saveState();
+        }
+      }
+    }, 1000);
+
+    /*************************************************************************
+     * 3. AUDIO ENGINE: ARABIC WEB SPEECH API + WEB AUDIO SOUND EFFECTS
+     *************************************************************************/
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSoundEffect(type) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'success') {
+          // Happy major arpeggio chime
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.2, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.35);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.35);
+          });
+        } else if (type === 'gentle_try') {
+          // Soft warm low-high friendly boop (never harsh!)
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.exponentialRampToValueAtTime(392, now + 0.22);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'star') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.25);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function speakArabic(text, rate = 0.85, pitch = 1.08) {
+      playSoundEffect('pop');
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ar-SA';
+        utterance.rate = rate;
+        utterance.pitch = pitch;
+
+        const voices = window.speechSynthesis.getVoices();
+        const arabicVoice = voices.find(v => v.lang.includes('ar-SA'))
+          || voices.find(v => v.lang.includes('ar-EG'))
+          || voices.find(v => v.lang.startsWith('ar'));
+        if (arabicVoice) utterance.voice = arabicVoice;
+
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /*************************************************************************
+     * 4. REWARDS, ENCOURAGEMENT & CONFETTI HELPERS
+     *************************************************************************/
+    let bannerTimeout = null;
+
+    function showEncouragement(isSuccess, customText = null) {
+      const banner = document.getElementById('encouragement-banner');
+      const iconEl = document.getElementById('banner-icon');
+      const textEl = document.getElementById('banner-text');
+
+      if (isSuccess) {
+        playSoundEffect('success');
+        const phrase = customText || PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
+        iconEl.textContent = '🌟';
+        textEl.textContent = phrase;
+        banner.firstElementChild.className = 'bg-white border-4 border-emerald-400 shadow-2xl rounded-3xl px-6 py-3.5 flex items-center gap-3 animate-pop';
+        triggerConfetti(22);
+      } else {
+        playSoundEffect('gentle_try');
+        const phrase = customText || GENTLE_RETRY_PHRASES[Math.floor(Math.random() * GENTLE_RETRY_PHRASES.length)];
+        iconEl.textContent = '🦉';
+        textEl.textContent = phrase;
+        banner.firstElementChild.className = 'bg-white border-4 border-amber-400 shadow-2xl rounded-3xl px-6 py-3.5 flex items-center gap-3 animate-pop';
+      }
+
+      banner.classList.remove('hidden');
+      clearTimeout(bannerTimeout);
+      bannerTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2400);
+    }
+
+    function awardReward({ stars = 0, points = 0, letterId = null, tracedId = null }) {
+      state.stars += stars;
+      state.points += points;
+      if (letterId !== null && !state.learnedLetters.includes(letterId)) {
+        state.learnedLetters.push(letterId);
+      }
+      if (tracedId !== null && !state.tracedLetters.includes(tracedId)) {
+        state.tracedLetters.push(tracedId);
+      }
+      saveState();
+    }
+
+    function recordMistake(letterId) {
+      if (letterId === undefined || letterId === null) return;
+      state.mistakeLetters[letterId] = (state.mistakeLetters[letterId] || 0) + 1;
+      saveState();
+    }
+
+    function triggerConfetti(count = 30) {
+      const colors = ['#FBBF24', '#38BDF8', '#34D399', '#F472B6', '#A78BFA', '#FB923C'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-15px';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2800);
+      }
+    }
+
+    /*************************************************************************
+     * 5. HEADER, PROFILE & PARENT GATE MODALS
+     *************************************************************************/
+    function updateHeaderUI() {
+      document.getElementById('header-stars').textContent = state.stars;
+      document.getElementById('header-points').textContent = state.points;
+      document.getElementById('header-avatar').textContent = state.avatar;
+      document.getElementById('header-name').textContent = state.childName;
+    }
+
+    function openProfileModal() {
+      playSoundEffect('pop');
+      const modal = document.getElementById('profile-modal');
+      document.getElementById('profile-name-input').value = state.childName;
+      const grid = document.getElementById('avatar-grid');
+      grid.innerHTML = AVATARS.map(av => `
+        <button type="button" onclick="selectAvatar('${av}')"
+          class="avatar-choice text-4xl p-3 rounded-2xl border-3 transition-all ${state.avatar === av ? 'bg-amber-100 border-amber-500 scale-110 shadow-md' : 'bg-slate-50 border-slate-200 hover:bg-sky-50'}"
+          data-avatar="${av}">${av}</button>
+      `).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectAvatar(av) {
+      playSoundEffect('pop');
+      state.avatar = av;
+      document.querySelectorAll('.avatar-choice').forEach(btn => {
+        if (btn.dataset.avatar === av) {
+          btn.className = 'avatar-choice text-4xl p-3 rounded-2xl border-3 transition-all bg-amber-100 border-amber-500 scale-110 shadow-md';
+        } else {
+          btn.className = 'avatar-choice text-4xl p-3 rounded-2xl border-3 transition-all bg-slate-50 border-slate-200 hover:bg-sky-50';
+        }
+      });
+    }
+
+    function saveProfile() {
+      const val = document.getElementById('profile-name-input').value.trim();
+      if (val) state.childName = val;
+      saveState();
+      closeProfileModal();
+      showEncouragement(true, `أهلاً بك يا ${state.childName}! 🎉`);
+      speakArabic(`أهلاً بك يا ${state.childName}`);
+      if (currentView === 'home') renderHome();
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openParentGate() {
+      const a = Math.floor(Math.random() * 9) + 6;
+      const b = Math.floor(Math.random() * 8) + 4;
+      parentMathAnswer = a + b;
+      document.getElementById('parent-math-question').textContent = `${a} + ${b} = ?`;
+      document.getElementById('parent-math-input').value = '';
+      document.getElementById('parent-gate-error').textContent = '';
+      const modal = document.getElementById('parent-gate-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeParentGate() {
+      const modal = document.getElementById('parent-gate-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyParentGate() {
+      const userVal = parseInt(document.getElementById('parent-math-input').value, 10);
+      if (userVal === parentMathAnswer) {
+        closeParentGate();
+        navigateTo('parent');
+      } else {
+        document.getElementById('parent-gate-error').textContent = 'الإجابة غير صحيحة، حاول مرة أخرى.';
+      }
+    }
+
+    /*************************************************************************
+     * 6. NAVIGATION ROUTER
+     *************************************************************************/
+    function navigateTo(view, params = {}) {
+      playSoundEffect('pop');
+      currentView = view;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (view === 'home') renderHome();
+      else if (view === 'levels') renderLevels();
+      else if (view === 'level_play') renderLevelChallenge(params.levelId || 1);
+      else if (view === 'alphabet_grid') renderAlphabetGrid();
+      else if (view === 'letter_detail') {
+        if (typeof params.index === 'number') selectedLetterIdx = params.index;
+        if (params.tab) activeLetterTab = params.tab;
+        renderLetterDetail();
+      }
+      else if (view === 'games') renderGamesHub();
+      else if (view === 'play_game') renderActiveGame(params.gameId || 1);
+      else if (view === 'review') renderReviewAssessment();
+      else if (view === 'achievements') renderAchievements();
+      else if (view === 'parent') renderParentDashboard();
+    }
+
+    /*************************************************************************
+     * 7. VIEW 1: HOME PAGE (الصفحة الرئيسية)
+     *************************************************************************/
+    function renderHome() {
+      const learnedCount = state.learnedLetters.length;
+      const progressPct = Math.round((learnedCount / 28) * 100);
+
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <!-- Mascot Welcome Hero Card -->
+          <div class="bg-white/95 border-4 border-amber-300 rounded-[2rem] p-5 sm:p-8 shadow-xl relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <!-- Animated Cartoon Owl Mascot -->
+              <div class="relative flex-shrink-0">
+                <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-b from-sky-200 to-amber-100 border-4 border-amber-400 flex items-center justify-center shadow-lg animate-float">
+                  <span class="text-7xl sm:text-8xl">🦉</span>
+                </div>
+                <button onclick="speakArabic('مرحباً يا ${state.childName}! هيا نتعلم الحروف العربية معاً!')"
+                  class="btn-3d btn-amber absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs sm:text-sm font-black whitespace-nowrap flex items-center gap-1">
+                  <span>🔊</span> اسمع الحكيم
+                </button>
+              </div>
+
+              <!-- Speech Bubble & Child Progress -->
+              <div class="flex-1 text-center md:text-right space-y-3">
+                <div class="inline-block bg-amber-100 border-2 border-amber-300 text-amber-900 font-extrabold px-4 py-1.5 rounded-full text-sm">
+                  مرحباً بك في عالم الحروف الممتع! ✨
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-slate-800 leading-snug">
+                  أهلاً يا <span class="text-sky-600">${state.childName}</span> ${state.avatar}!
+                </h1>
+                <p class="text-slate-600 font-bold text-base sm:text-lg">
+                  أنا صديقك البومة الحكيم، سأساعدك تتعرف على الحروف وتكتبها وتلعب أحلى الألعاب!
+                </p>
+
+                <!-- Overall Progress Bar -->
+                <div class="bg-slate-100 p-3.5 rounded-2xl border-2 border-slate-200">
+                  <div class="flex justify-between items-center mb-1.5 font-extrabold text-sm sm:text-base">
+                    <span class="text-slate-700">تقدمك في الحروف الـ28:</span>
+                    <span class="text-emerald-600">${learnedCount} من 28 حرف (${progressPct}%)</span>
+                  </div>
+                  <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                    <div class="h-full bg-gradient-to-l from-emerald-400 to-sky-400 rounded-full transition-all duration-700"
+                      style="width: ${Math.max(progressPct, 4)}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Big Kid-Friendly Action Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- 1. Start Learning (Levels) -->
+            <button onclick="navigateTo('levels')" class="btn-3d btn-emerald rounded-[2rem] p-6 text-right flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/25 flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+                🚀
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black mb-1">ابدأ التعلم</div>
+                <div class="text-sm sm:text-base font-bold text-emerald-50">6 مستويات تعليمية متدرجة</div>
+              </div>
+            </button>
+
+            <!-- 2. All 28 Letters Cards -->
+            <button onclick="navigateTo('alphabet_grid')" class="btn-3d btn-sky rounded-[2rem] p-6 text-right flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/25 flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+                🔤
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black mb-1">الحروف الـ28</div>
+                <div class="text-sm sm:text-base font-bold text-sky-50">النطق، الأشكال، والكتابة</div>
+              </div>
+            </button>
+
+            <!-- 3. Educational Games (7 Games) -->
+            <button onclick="navigateTo('games')" class="btn-3d btn-amber rounded-[2rem] p-6 text-right flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/35 flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+                🎮
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black mb-1">الألعاب التعليمية</div>
+                <div class="text-sm sm:text-base font-bold text-amber-900">7 ألعاب ممتعة وتفاعلية</div>
+              </div>
+            </button>
+
+            <!-- 4. Interactive Tracing Studio -->
+            <button onclick="navigateTo('letter_detail', { index: selectedLetterIdx, tab: 'write' })" class="btn-3d btn-pink rounded-[2rem] p-6 text-right flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/25 flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+                ✍️
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black mb-1">اكتب الحروف</div>
+                <div class="text-sm sm:text-base font-bold text-pink-50">تتبع الحروف بالقلم السحري</div>
+              </div>
+            </button>
+
+            <!-- 5. Review & Assessment -->
+            <button onclick="navigateTo('review')" class="btn-3d btn-purple rounded-[2rem] p-6 text-right flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/25 flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+                🎯
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black mb-1">مراجعة الحروف</div>
+                <div class="text-sm sm:text-base font-bold text-purple-50">اختبر نفسك واكسب النجوم</div>
+              </div>
+            </button>
+
+            <!-- 6. Achievements & Badges -->
+            <button onclick="navigateTo('achievements')" class="btn-3d btn-orange rounded-[2rem] p-6 text-right flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/25 flex items-center justify-center text-4xl sm:text-5xl flex-shrink-0">
+                🏆
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black mb-1">لوحة إنجازاتي</div>
+                <div class="text-sm sm:text-base font-bold text-orange-50">الشارات والأوسمة الذهبية</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. VIEW 2: ALL 28 ARABIC LETTERS GRID & INTERACTIVE LETTER CARD
+     *************************************************************************/
+    function renderAlphabetGrid() {
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white/95 border-4 border-sky-300 rounded-3xl p-5 shadow-lg">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-sky-900 flex items-center gap-2">
+                <span>🔤</span> الحروف الهجائية العربية (28 حرفاً)
+              </h2>
+              <p class="text-slate-600 font-bold text-sm sm:text-base">اضغط على أي حرف لتسمع صوته وتتعلم أشكاله وتكتبه!</p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-3d bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-extrabold text-slate-700">
+              🏠 الرئيسية
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-3 sm:gap-4">
+            ${ARABIC_LETTERS.map((item, idx) => {
+              const isLearned = state.learnedLetters.includes(item.id);
+              const isTraced = state.tracedLetters.includes(item.id);
+              return `
+                <button onclick="openLetterCard(${idx})"
+                  class="btn-3d relative bg-white border-4 ${isLearned ? 'border-emerald-400' : 'border-sky-200'} rounded-3xl p-3 sm:p-4 flex flex-col items-center justify-center shadow-md hover:border-amber-400">
+                  ${isLearned ? '<span class="absolute top-1.5 right-1.5 text-sm">⭐</span>' : ''}
+                  ${isTraced ? '<span class="absolute top-1.5 left-1.5 text-sm">✍️</span>' : ''}
+                  <span class="arabic-hero-letter text-4xl sm:text-6xl font-black text-slate-800 mb-1">${item.char}</span>
+                  <span class="text-xl sm:text-2xl">${item.emoji}</span>
+                  <span class="text-xs font-extrabold text-slate-500 mt-1">${item.name}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openLetterCard(idx) {
+      selectedLetterIdx = idx;
+      activeLetterTab = 'learn';
+      const letter = ARABIC_LETTERS[idx];
+      awardReward({ stars: 0, points: 5, letterId: letter.id });
+      navigateTo('letter_detail', { index: idx, tab: 'learn' });
+      speakArabic(`${letter.name} .. ${letter.soundText}`);
+    }
+
+    function renderLetterDetail() {
+      const letter = ARABIC_LETTERS[selectedLetterIdx];
+      const prevIdx = (selectedLetterIdx - 1 + 28) % 28;
+      const nextIdx = (selectedLetterIdx + 1) % 28;
+
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-5 animate-pop">
+          <!-- Top Navigation Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white/95 border-3 border-sky-200 rounded-3xl p-3 sm:p-4 shadow">
+            <button onclick="navigateTo('alphabet_grid')" class="btn-3d bg-sky-100 text-sky-900 border-2 border-sky-300 px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-base">
+              📋 كل الحروف
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="openLetterCard(${prevIdx})" class="btn-3d btn-amber px-4 py-2 rounded-2xl font-black text-sm sm:text-base">
+                ➡️ السابق (${ARABIC_LETTERS[prevIdx].char})
+              </button>
+              <span class="font-black text-slate-600 px-2 text-sm sm:text-base">${selectedLetterIdx + 1} / 28</span>
+              <button onclick="openLetterCard(${nextIdx})" class="btn-3d btn-amber px-4 py-2 rounded-2xl font-black text-sm sm:text-base">
+                التالي (${ARABIC_LETTERS[nextIdx].char}) ⬅️
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Sub-Tabs: 1. Learn & Listen | 2. Letter Forms | 3. Interactive Writing -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-4">
+            <button onclick="switchLetterTab('learn')"
+              class="btn-3d py-3.5 px-2 rounded-2xl font-black text-sm sm:text-xl flex items-center justify-center gap-2 border-3 ${activeLetterTab === 'learn' ? 'btn-sky border-sky-700' : 'bg-white text-slate-700 border-slate-200'}">
+              <span>🔊</span> نطق الحرف
+            </button>
+            <button onclick="switchLetterTab('forms')"
+              class="btn-3d py-3.5 px-2 rounded-2xl font-black text-sm sm:text-xl flex items-center justify-center gap-2 border-3 ${activeLetterTab === 'forms' ? 'btn-purple border-purple-800' : 'bg-white text-slate-700 border-slate-200'}">
+              <span>🧩</span> أشكال الحرف
+            </button>
+            <button onclick="switchLetterTab('write')"
+              class="btn-3d py-3.5 px-2 rounded-2xl font-black text-sm sm:text-xl flex items-center justify-center gap-2 border-3 ${activeLetterTab === 'write' ? 'btn-emerald border-emerald-800' : 'bg-white text-slate-700 border-slate-200'}">
+              <span>✍️</span> اكتب الحرف
+            </button>
+          </div>
+
+          <!-- TAB CONTENT AREA -->
+          <div id="letter-tab-content">
+            ${activeLetterTab === 'learn' ? buildLetterLearnHTML(letter) : ''}
+            ${activeLetterTab === 'forms' ? buildLetterFormsHTML(letter) : ''}
+            ${activeLetterTab === 'write' ? buildLetterWriteHTML(letter) : ''}
+          </div>
+        </div>
+      `;
+
+      if (activeLetterTab === 'write') {
+        initTracingCanvas(letter);
+      }
+    }
+
+    function switchLetterTab(tab) {
+      playSoundEffect('pop');
+      activeLetterTab = tab;
+      renderLetterDetail();
+    }
+
+    /* Sub-View A: Learn Letter Name, Sound & Cartoon Examples */
+    function buildLetterLearnHTML(letter) {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Big Hero Letter Box -->
+          <div class="lg:col-span-5 bg-gradient-to-br ${letter.color} rounded-[2rem] p-6 text-white shadow-xl flex flex-col items-center justify-between border-4 border-white">
+            <div class="w-full flex justify-between items-center">
+              <span class="bg-white/25 backdrop-blur-sm px-3.5 py-1 rounded-full font-extrabold text-sm">حرف ${letter.name}</span>
+              <button onclick="completeLetterLesson(${letter.id})" class="bg-white text-amber-700 px-3.5 py-1 rounded-full font-black text-sm shadow hover:scale-105 transition">
+                ⭐ أتقنت الحرف
+              </button>
+            </div>
+
+            <div class="my-4 w-44 h-44 sm:w-52 sm:h-52 rounded-[2rem] bg-white text-slate-800 flex items-center justify-center shadow-inner border-4 border-white/60">
+              <span class="arabic-hero-letter text-[7.5rem] sm:text-[9rem] font-black select-none">${letter.char}</span>
+            </div>
+
+            <!-- Distinct Buttons for Letter Name vs Letter Sound -->
+            <div class="w-full grid grid-cols-2 gap-3 mt-2">
+              <button onclick="speakArabic('اسم الحرف: ${letter.name}')"
+                class="btn-3d bg-white text-slate-800 py-3 px-3 rounded-2xl font-black text-base sm:text-lg flex flex-col items-center shadow-lg">
+                <span class="text-xs text-slate-500 font-bold">اسم الحرف</span>
+                <span class="flex items-center gap-1.5 text-sky-700">🔊 ${letter.name}</span>
+              </button>
+              <button onclick="speakArabic('${letter.sound} .. ${letter.sound}')"
+                class="btn-3d bg-amber-300 text-amber-950 py-3 px-3 rounded-2xl font-black text-base sm:text-lg flex flex-col items-center shadow-lg">
+                <span class="text-xs text-amber-800 font-bold">صوت الحرف</span>
+                <span class="flex items-center gap-1.5">🗣️ ${letter.sound}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cartoon Word Examples -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <!-- Primary Cartoon Word Card -->
+            <div class="bg-white border-4 border-amber-300 rounded-[2rem] p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4 sm:gap-6">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-amber-50 border-3 border-amber-200 flex items-center justify-center text-6xl sm:text-7xl animate-float">
+                  ${letter.emoji}
+                </div>
+                <div>
+                  <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">الكلمة الأساسية</span>
+                  <div class="text-4xl sm:text-5xl font-black text-slate-800 mt-2">
+                    <span class="text-rose-600">${letter.word.charAt(0)}</span>${letter.word.slice(1)}
+                  </div>
+                </div>
+              </div>
+              <button onclick="speakArabic('${letter.word} .. ${letter.soundText}')"
+                class="btn-3d btn-amber px-6 py-4 rounded-2xl font-black text-lg sm:text-xl flex items-center gap-2 w-full sm:w-auto justify-center">
+                <span>🔊</span> انطق الكلمة
+              </button>
+            </div>
+
+            <!-- Secondary Example Word Card -->
+            <div class="bg-white border-4 border-sky-200 rounded-[2rem] p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4 sm:gap-6">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-sky-50 border-3 border-sky-200 flex items-center justify-center text-5xl sm:text-6xl">
+                  ${letter.emoji2}
+                </div>
+                <div>
+                  <span class="text-xs font-extrabold bg-sky-100 text-sky-800 px-3 py-1 rounded-full">مثال إضافي</span>
+                  <div class="text-3xl sm:text-4xl font-black text-slate-800 mt-2">
+                    <span class="text-sky-600">${letter.word2.charAt(0)}</span>${letter.word2.slice(1)}
+                  </div>
+                </div>
+              </div>
+              <button onclick="speakArabic('${letter.word2}')"
+                class="btn-3d btn-sky px-6 py-3.5 rounded-2xl font-black text-base sm:text-lg flex items-center gap-2 w-full sm:w-auto justify-center">
+                <span>🔊</span> استمع
+              </button>
+            </div>
+
+            <!-- Quick Action to Practice Writing -->
+            <div class="bg-emerald-50 border-3 border-emerald-300 rounded-3xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl">✏️</span>
+                <span class="font-extrabold text-emerald-900 text-sm sm:text-base">هل أنت مستعد لكتابة حرف (${letter.char}) بنفسك؟</span>
+              </div>
+              <button onclick="switchLetterTab('write')" class="btn-3d btn-emerald px-5 py-2.5 rounded-2xl font-black text-sm sm:text-base whitespace-nowrap">
+                هيا نكتب!
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function completeLetterLesson(letterId) {
+      const alreadyLearned = state.learnedLetters.includes(letterId);
+      awardReward({ stars: alreadyLearned ? 0 : 1, points: 15, letterId });
+      showEncouragement(true, alreadyLearned ? 'أنت تتقن هذا الحرف بالفعل! 🌟' : 'رائع! حصلت على نجمة جديدة ⭐');
+      speakArabic('أحسنت يا بطل! حصلت على نجمة جديدة');
+    }
+
+    /* Sub-View B: Letter Forms (المنفصل، أول الكلمة، وسط الكلمة، آخر الكلمة) */
+    function highlightLetterInWord(word, targetChar) {
+      // Strip diacritics when matching base letter
+      const baseTarget = targetChar.replace('أ', 'أ').replace('هـ', 'ه');
+      return word.split('').map(ch => {
+        if (ch === baseTarget || (baseTarget === 'أ' && (ch === 'أ' || ch === 'ا'))) {
+          return `<span class="text-rose-600 underline decoration-amber-400 decoration-4">${ch}</span>`;
+        }
+        return ch;
+      }).join('');
+    }
+
+    function buildLetterFormsHTML(letter) {
+      const positions = [
+        { key: 'isolated', label: 'منفصل', desc: 'يقف وحده بدون أن يمسك أحداً', color: 'border-amber-300 bg-amber-50' },
+        { key: 'initial', label: 'أول الكلمة', desc: 'يمد يده ليمسك الحرف الذي بعده', color: 'border-sky-300 bg-sky-50' },
+        { key: 'medial', label: 'وسط الكلمة', desc: 'يمسك الحروف من اليمين واليسار', color: 'border-purple-300 bg-purple-50' },
+        { key: 'final', label: 'آخر الكلمة', desc: 'يأتي في نهاية الكلمة', color: 'border-emerald-300 bg-emerald-50' }
+      ];
+
+      return `
+        <div class="bg-white border-4 border-purple-300 rounded-[2rem] p-5 sm:p-7 shadow-xl space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h3 class="text-2xl sm:text-3xl font-black text-purple-900 mb-1">كيف يتغير شكل حرف (${letter.char}) في الكلمة؟</h3>
+            <p class="text-slate-600 font-bold text-sm sm:text-base">اضغط على أي بطاقة لسماع الكلمة وملاحظة مكان الحرف باللون الأحمر!</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${positions.map(pos => {
+              const formShape = letter.forms[pos.key];
+              const exampleWord = letter.formWords[pos.key];
+              return `
+                <button onclick="speakArabic('${pos.label} .. ${exampleWord}')"
+                  class="btn-3d border-4 ${pos.color} rounded-3xl p-5 flex flex-col items-center text-center shadow-md">
+                  <span class="bg-white px-3 py-1 rounded-full text-xs sm:text-sm font-black text-slate-700 shadow-sm mb-3">
+                    ${pos.label}
+                  </span>
+                  <div class="arabic-hero-letter text-6xl sm:text-7xl font-black text-rose-600 my-2">
+                    ${formShape}
+                  </div>
+                  <div class="text-2xl sm:text-3xl font-black text-slate-800 bg-white px-4 py-1.5 rounded-2xl border-2 border-slate-200 my-2">
+                    ${highlightLetterInWord(exampleWord, letter.char)}
+                  </div>
+                  <p class="text-xs font-bold text-slate-600 mt-1">${pos.desc}</p>
+                  <span class="mt-3 text-xs font-black text-sky-700 flex items-center gap-1">🔊 اسمع المثال</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* Sub-View C: Interactive Letter Tracing Canvas */
+    let isDrawing = false;
+    let drawnPointsCount = 0;
+
+    function buildLetterWriteHTML(letter) {
+      return `
+        <div class="bg-white border-4 border-emerald-300 rounded-[2rem] p-5 sm:p-7 shadow-xl space-y-5">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">🦉</span>
+              <div>
+                <div class="font-black text-emerald-900 text-base sm:text-lg">طريقة رسم حرف (${letter.char}):</div>
+                <div class="font-bold text-emerald-800 text-sm sm:text-base">${letter.strokes}</div>
+              </div>
+            </div>
+            <button onclick="speakArabic('${letter.strokes}')" class="btn-3d btn-emerald px-4 py-2 rounded-2xl font-black text-sm whitespace-nowrap">
+              🔊 اسمع التعليمات
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <!-- Reference Model Card -->
+            <div class="md:col-span-4 bg-amber-50 border-4 border-amber-300 rounded-3xl p-5 flex flex-col items-center justify-center text-center">
+              <span class="bg-amber-200 text-amber-900 px-3 py-1 rounded-full font-black text-xs mb-2">النموذج الصحيح</span>
+              <div class="arabic-hero-letter text-[7rem] sm:text-[8.5rem] font-black text-amber-600 leading-none my-2">
+                ${letter.char}
+              </div>
+              <div class="flex items-center gap-2 text-sm font-extrabold text-amber-900 mt-2">
+                <span>1️⃣ ابدأ من النقطة الخضراء</span>
+              </div>
+            </div>
+
+            <!-- Interactive Tracing Canvas Area -->
+            <div class="md:col-span-8 flex flex-col items-center">
+              <div class="w-full relative rounded-3xl border-4 border-sky-400 bg-white overflow-hidden shadow-inner" style="height: 310px;">
+                <canvas id="tracing-canvas" class="w-full h-full block"></canvas>
+              </div>
+
+              <!-- Canvas Controls -->
+              <div class="flex flex-wrap items-center justify-center gap-3 mt-4 w-full">
+                <button onclick="clearTracingCanvas()" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 px-5 py-3 rounded-2xl font-black text-base flex items-center gap-2">
+                  <span>🗑️</span> مسح المحاولة
+                </button>
+                <button onclick="checkTracingCompletion()" class="btn-3d btn-emerald px-7 py-3 rounded-2xl font-black text-lg flex items-center gap-2">
+                  <span>✨</span> أنهيت الكتابة!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initTracingCanvas(letter) {
+      const canvas = document.getElementById('tracing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      drawnPointsCount = 0;
+
+      function setupCanvasDimensions() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        drawDottedGuide(ctx, canvas.width, canvas.height, letter.char);
+      }
+
+      setupCanvasDimensions();
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        isDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = '#0284C7';
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        drawnPointsCount++;
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      canvas.onmousedown = startDraw;
+      canvas.onmousemove = moveDraw;
+      window.onmouseup = endDraw;
+
+      canvas.ontouchstart = startDraw;
+      canvas.ontouchmove = moveDraw;
+      canvas.ontouchend = endDraw;
+    }
+
+    function drawDottedGuide(ctx, w, h, char) {
+      ctx.clearRect(0, 0, w, h);
+
+      // Baseline guide
+      ctx.save();
+      ctx.strokeStyle = '#FCA5A5';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(20, h * 0.68);
+      ctx.lineTo(w - 20, h * 0.68);
+      ctx.stroke();
+      ctx.restore();
+
+      // Dotted Letter Outline
+      ctx.save();
+      ctx.font = `900 ${Math.min(w * 0.55, 210)}px Amiri, Cairo, serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.fillText(char, w / 2, h * 0.52);
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 10]);
+      ctx.strokeText(char, w / 2, h * 0.52);
+      ctx.restore();
+
+      // Directional Starting Badge & Arrow Indicator
+      ctx.save();
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath();
+      ctx.arc(w * 0.63, h * 0.34, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 14px Cairo';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('1', w * 0.63, h * 0.34);
+
+      // Directional Arrow
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.63, h * 0.42);
+      ctx.lineTo(w * 0.45, h * 0.42);
+      ctx.lineTo(w * 0.48, h * 0.39);
+      ctx.moveTo(w * 0.45, h * 0.42);
+      ctx.lineTo(w * 0.48, h * 0.45);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function clearTracingCanvas() {
+      playSoundEffect('pop');
+      const letter = ARABIC_LETTERS[selectedLetterIdx];
+      initTracingCanvas(letter);
+    }
+
+    function checkTracingCompletion() {
+      const letter = ARABIC_LETTERS[selectedLetterIdx];
+      if (drawnPointsCount < 14) {
+        showEncouragement(false, 'تتبع الحرف المنقط بإصبعك أولاً يا بطل! ✍️');
+        speakArabic('تتبع الحرف المنقط بإصبعك أولاً يا بطل');
+        return;
+      }
+
+      const firstTime = !state.tracedLetters.includes(letter.id);
+      awardReward({
+        stars: firstTime ? 1 : 0,
+        points: 20,
+        letterId: letter.id,
+        tracedId: letter.id
+      });
+      showEncouragement(true, `خطك جميل جداً في حرف (${letter.char})! 🌟`);
+      speakArabic(`ممتاز يا بطل! كتبت حرف ${letter.name} بشكل رائع`);
+    }
+
+    /*************************************************************************
+     * 9. VIEW 3: 6 PROGRESSIVE EDUCATIONAL LEVELS
+     *************************************************************************/
+    function renderLevels() {
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white/95 border-4 border-emerald-300 rounded-3xl p-5 shadow-lg">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-emerald-900 flex items-center gap-2">
+                <span>🚀</span> المستويات التعليمية المتدرجة
+              </h2>
+              <p class="text-slate-600 font-bold text-sm sm:text-base">أكمل كل مستوى بنجاح لفتح المستوى التالي وكسب النجوم!</p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-3d bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-extrabold text-slate-700">
+              🏠 الرئيسية
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${EDUCATIONAL_LEVELS.map(lvl => {
+              const isUnlocked = state.unlockedLevels.includes(lvl.id);
+              const isCompleted = state.completedLevels.includes(lvl.id);
+              const sampleChars = lvl.letterIndices.slice(0, 7).map(i => ARABIC_LETTERS[i].char).join(' ، ');
+
+              return `
+                <div class="bg-white border-4 ${isCompleted ? 'border-amber-400' : isUnlocked ? 'border-sky-300' : 'border-slate-200 opacity-80'} rounded-[2rem] p-6 shadow-lg flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="w-14 h-14 rounded-2xl bg-gradient-to-br ${lvl.color} text-white text-3xl flex items-center justify-center shadow">
+                        ${isUnlocked ? lvl.icon : '🔒'}
+                      </span>
+                      ${isCompleted
+                        ? '<span class="bg-amber-100 text-amber-800 border-2 border-amber-300 px-3 py-1 rounded-full font-black text-xs">✅ مكتمل</span>'
+                        : isUnlocked
+                          ? '<span class="bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-3 py-1 rounded-full font-black text-xs">مفتوح الآن</span>'
+                          : '<span class="bg-slate-100 text-slate-500 px-3 py-1 rounded-full font-black text-xs">أكمل المستوى السابق</span>'
+                      }
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-1">${lvl.title}</h3>
+                    <p class="text-slate-600 font-bold text-sm mb-3">${lvl.subtitle}</p>
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 py-2 font-black text-lg text-sky-800 mb-4">
+                      ${sampleChars} ${lvl.letterIndices.length > 7 ? '...' : ''}
+                    </div>
+                  </div>
+
+                  <div class="flex gap-3">
+                    ${isUnlocked ? `
+                      <button onclick="navigateTo('level_play', { levelId: ${lvl.id} })" class="btn-3d btn-emerald w-full py-3.5 rounded-2xl font-black text-lg">
+                        ${isCompleted ? 'العب مرة أخرى 🔄' : 'ابدأ التحدي 🎯'}
+                      </button>
+                    ` : `
+                      <button onclick="showEncouragement(false, 'أكمل المستوى السابق أولاً يا بطل! 💪')" class="w-full py-3.5 rounded-2xl font-black text-base bg-slate-200 text-slate-500 cursor-not-allowed">
+                        مغلق حالياً 🔒
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* Interactive Level Challenge Engine (6 Questions per Level, >=70% unlocks next) */
+    let levelQuizState = null;
+
+    function renderLevelChallenge(levelId) {
+      const level = EDUCATIONAL_LEVELS.find(l => l.id === levelId) || EDUCATIONAL_LEVELS[0];
+      const questions = generateLevelQuestions(level, 6);
+      levelQuizState = {
+        level,
+        questions,
+        currentIdx: 0,
+        correctCount: 0
+      };
+      renderCurrentLevelQuestion();
+    }
+
+    function generateLevelQuestions(level, count) {
+      const pool = level.letterIndices.map(i => ARABIC_LETTERS[i]);
+      const questions = [];
+
+      for (let i = 0; i < count; i++) {
+        const target = pool[i % pool.length];
+        let distractors = pool.filter(l => l.id !== target.id);
+
+        if (level.type === 'similar') {
+          const sameGroup = pool.filter(l => l.similarGroup === target.similarGroup && l.id !== target.id);
+          if (sameGroup.length > 0) {
+            distractors = [...sameGroup, ...distractors];
+          }
+        }
+
+        const shuffledDistractors = shuffleArray(distractors).slice(0, 3);
+        const options = shuffleArray([target, ...shuffledDistractors]);
+
+        if (level.type === 'word_forms') {
+          const formKeys = ['initial', 'medial', 'final'];
+          const fKey = formKeys[i % formKeys.length];
+          questions.push({
+            mode: 'word_forms',
+            target,
+            word: target.formWords[fKey],
+            prompt: `أي حرف موجود داخل كلمة (${target.formWords[fKey]})؟`,
+            options
+          });
+        } else {
+          const useAudio = i % 2 === 0;
+          questions.push({
+            mode: useAudio ? 'audio' : 'picture',
+            target,
+            prompt: useAudio ? `استمع جيداً واختر حرف (${target.name})` : `ما الحرف الذي تبدأ به كلمة (${target.word})؟`,
+            options
+          });
+        }
+      }
+      return shuffleArray(questions);
+    }
+
+    function renderCurrentLevelQuestion() {
+      const st = levelQuizState;
+      const container = document.getElementById('app-container');
+
+      if (st.currentIdx >= st.questions.length) {
+        const pct = Math.round((st.correctCount / st.questions.length) * 100);
+        const passed = pct >= 70;
+
+        if (passed) {
+          if (!state.completedLevels.includes(st.level.id)) {
+            state.completedLevels.push(st.level.id);
+          }
+          const nextId = st.level.id + 1;
+          if (nextId <= 6 && !state.unlockedLevels.includes(nextId)) {
+            state.unlockedLevels.push(nextId);
+          }
+          awardReward({ stars: 2, points: st.correctCount * 15 });
+          triggerConfetti(40);
+          speakArabic(`مبارك يا بطل! نجحت في ${st.level.title}`);
+        } else {
+          speakArabic('أحسنت المحاولة! هيا نعيد التحدي لنحقق النجاح');
+        }
+
+        state.gameScores.unshift({
+          title: st.level.title,
+          score: `${st.correctCount}/${st.questions.length}`,
+          date: new Date().toLocaleDateString('ar-EG')
+        });
+        saveState();
+
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white border-4 ${passed ? 'border-emerald-400' : 'border-amber-400'} rounded-[2rem] p-8 text-center shadow-2xl space-y-5 animate-pop">
+            <div class="text-7xl">${passed ? '🏆' : '🌟'}</div>
+            <h2 class="text-3xl font-black text-slate-800">
+              ${passed ? 'مبارك النجاح يا بطل!' : 'محاولة رائعة! هيا نكملها'}
+            </h2>
+            <p class="text-xl font-extrabold text-slate-600">
+              أجبت على <span class="text-emerald-600">${st.correctCount}</span> من <span class="text-sky-600">${st.questions.length}</span> أسئلة (${pct}%)
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="renderLevelChallenge(${st.level.id})" class="btn-3d btn-amber flex-1 py-3.5 rounded-2xl font-black text-lg">
+                إعادة المحاولة 🔄
+              </button>
+              <button onclick="navigateTo('levels')" class="btn-3d btn-sky flex-1 py-3.5 rounded-2xl font-black text-lg">
+                قائمة المستويات 🚀
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = st.questions[st.currentIdx];
+      if (q.mode === 'audio') {
+        setTimeout(() => speakArabic(`${q.target.name} .. ${q.target.sound}`), 250);
+      } else {
+        setTimeout(() => speakArabic(q.prompt), 250);
+      }
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5 animate-pop">
+          <div class="flex items-center justify-between bg-white border-3 border-sky-200 rounded-2xl p-4 shadow">
+            <button onclick="navigateTo('levels')" class="font-extrabold text-slate-600 hover:text-slate-900">✕ خروج</button>
+            <span class="font-black text-sky-800">${st.level.title}</span>
+            <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-black text-sm">
+              سؤال ${st.currentIdx + 1} / ${st.questions.length}
+            </span>
+          </div>
+
+          <div class="bg-white border-4 border-amber-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-6">
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-800">${q.prompt}</h3>
+
+            ${q.mode === 'picture' ? `
+              <div class="inline-flex flex-col items-center bg-amber-50 border-3 border-amber-200 px-8 py-4 rounded-3xl">
+                <span class="text-7xl mb-2">${q.target.emoji}</span>
+                <span class="text-2xl font-black text-slate-800">${q.target.word}</span>
+              </div>
+            ` : q.mode === 'word_forms' ? `
+              <div class="inline-flex items-center justify-center bg-purple-50 border-3 border-purple-200 px-8 py-4 rounded-3xl">
+                <span class="text-5xl font-black text-purple-900">${q.word}</span>
+              </div>
+            ` : `
+              <button onclick="speakArabic('${q.target.name} .. ${q.target.sound}')"
+                class="btn-3d btn-sky mx-auto px-8 py-5 rounded-3xl font-black text-2xl flex items-center gap-3">
+                <span class="text-3xl">🔊</span> اسمع الحرف مرة أخرى
+              </button>
+            `}
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              ${q.options.map(opt => `
+                <button onclick="handleLevelOptionClick(${opt.id})"
+                  class="btn-3d bg-sky-50 hover:bg-amber-100 border-4 border-sky-300 hover:border-amber-400 rounded-3xl py-6 text-center shadow-md">
+                  <span class="arabic-hero-letter text-6xl sm:text-7xl font-black text-slate-800">${opt.char}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleLevelOptionClick(chosenId) {
+      const st = levelQuizState;
+      const q = st.questions[st.currentIdx];
+
+      if (chosenId === q.target.id) {
+        st.correctCount++;
+        awardReward({ points: 10, letterId: q.target.id });
+        showEncouragement(true);
+        st.currentIdx++;
+        setTimeout(() => renderCurrentLevelQuestion(), 900);
+      } else {
+        recordMistake(q.target.id);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    /*************************************************************************
+     * 10. VIEW 4: 7 INTERACTIVE EDUCATIONAL GAMES (الألعاب التعليمية)
+     *************************************************************************/
+    const GAMES_LIST = [
+      { id: 1, title: 'اختر الحرف الصحيح', desc: 'اسمع اسم الحرف وصوته واختر البطاقة الصحيحة', icon: '🎯', btnClass: 'btn-sky' },
+      { id: 2, title: 'صل الحرف بالصورة', desc: 'وصّل كل حرف بالصورة التي تبدأ به', icon: '🔗', btnClass: 'btn-emerald' },
+      { id: 3, title: 'ما أول حرف؟', desc: 'شاهد الصورة الكرتونية واختر الحرف الأول للكلمة', icon: '🦁', btnClass: 'btn-amber' },
+      { id: 4, title: 'اسمع واختر الصوت', desc: 'ركّز في صوت الحرف بالفتحة وحدد الحرف', icon: '🎧', btnClass: 'btn-purple' },
+      { id: 5, title: 'تجميع الحروف', desc: 'رتّب الحروف المبعثرة لتكوين الكلمة الصحيحة', icon: '🧩', btnClass: 'btn-pink' },
+      { id: 6, title: 'صندوق المفاجآت', desc: 'افتح الصناديق السحرية واكتشف حرف المفاجأة!', icon: '🎁', btnClass: 'btn-orange' },
+      { id: 7, title: 'أكمل الحرف الناقص', desc: 'اختر الحرف الناقص لإكمال الكلمة الجميلة', icon: '✏️', btnClass: 'btn-sky' }
+    ];
+
+    function renderGamesHub() {
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white/95 border-4 border-amber-300 rounded-3xl p-5 shadow-lg">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-amber-900 flex items-center gap-2">
+                <span>🎮</span> مدينة الألعاب التعليمية (7 ألعاب)
+              </h2>
+              <p class="text-slate-600 font-bold text-sm sm:text-base">العب واجمع النقاط والنجوم الذهبية!</p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-3d bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-extrabold text-slate-700">
+              🏠 الرئيسية
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${GAMES_LIST.map(g => `
+              <button onclick="navigateTo('play_game', { gameId: ${g.id} })"
+                class="btn-3d ${g.btnClass} rounded-[2rem] p-6 text-right flex flex-col justify-between shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-16 h-16 rounded-2xl bg-white/25 flex items-center justify-center text-4xl">${g.icon}</span>
+                  <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-black">اللعبة ${g.id}</span>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-black mb-1">${g.title}</h3>
+                  <p class="text-sm font-bold opacity-90">${g.desc}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    let activeGameData = null;
+
+    function renderActiveGame(gameId) {
+      if (gameId === 1) startGame1_ChooseLetter();
+      else if (gameId === 2) startGame2_MatchLetterPicture();
+      else if (gameId === 3) startGame3_FirstLetter();
+      else if (gameId === 4) startGame4_ListenSound();
+      else if (gameId === 5) startGame5_ArrangeLetters();
+      else if (gameId === 6) startGame6_SurpriseBoxes();
+      else if (gameId === 7) startGame7_MissingLetter();
+    }
+
+    function gameTopHeader(title, scoreText) {
+      return `
+        <div class="flex items-center justify-between bg-white border-3 border-amber-300 rounded-2xl p-4 shadow mb-5">
+          <button onclick="navigateTo('games')" class="btn-3d bg-slate-100 border-2 border-slate-300 px-3.5 py-1.5 rounded-xl font-extrabold text-slate-700 text-sm sm:text-base">
+            ⬅️ الألعاب
+          </button>
+          <h3 class="font-black text-lg sm:text-2xl text-slate-800">${title}</h3>
+          <span class="bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-3 py-1 rounded-full font-black text-sm">
+            ${scoreText}
+          </span>
+        </div>
+      `;
+    }
+
+    /* GAME 1: اختر الحرف الصحيح */
+    function startGame1_ChooseLetter(round = 1, score = 0) {
+      const target = ARABIC_LETTERS[Math.floor(Math.random() * 28)];
+      const options = shuffleArray([target, ...shuffleArray(ARABIC_LETTERS.filter(l => l.id !== target.id)).slice(0, 3)]);
+
+      setTimeout(() => speakArabic(`اختر حرف ${target.name}`), 200);
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-2xl mx-auto animate-pop">
+          ${gameTopHeader('🎯 اختر الحرف الصحيح', `النقاط: ${score}`)}
+          <div class="bg-white border-4 border-sky-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-6">
+            <div class="text-xl sm:text-2xl font-black text-slate-700">استمع جيداً واضغط على الحرف المطلوب:</div>
+            <button onclick="speakArabic('حرف ${target.name}')" class="btn-3d btn-sky mx-auto px-8 py-4 rounded-3xl font-black text-2xl flex items-center gap-3">
+              <span>🔊</span> اسمع اسم الحرف
+            </button>
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              ${options.map(opt => `
+                <button onclick="checkGame1(${opt.id}, ${target.id}, ${round}, ${score})"
+                  class="btn-3d bg-amber-50 hover:bg-amber-100 border-4 border-amber-300 rounded-3xl py-6">
+                  <span class="arabic-hero-letter text-6xl sm:text-7xl font-black text-slate-800">${opt.char}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkGame1(chosenId, targetId, round, score) {
+      if (chosenId === targetId) {
+        awardReward({ points: 10, letterId: targetId });
+        showEncouragement(true);
+        setTimeout(() => startGame1_ChooseLetter(round + 1, score + 10), 900);
+      } else {
+        recordMistake(targetId);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    /* GAME 2: صل الحرف بالصورة (Interactive Pair Matching) */
+    function startGame2_MatchLetterPicture() {
+      const picked = shuffleArray([...ARABIC_LETTERS]).slice(0, 4);
+      activeGameData = {
+        letters: shuffleArray([...picked]),
+        pictures: shuffleArray([...picked]),
+        selectedLetterId: null,
+        matchedIds: []
+      };
+      renderGame2Board();
+    }
+
+    function renderGame2Board() {
+      const d = activeGameData;
+      const allMatched = d.matchedIds.length === 4;
+
+      if (allMatched) {
+        awardReward({ stars: 1, points: 25 });
+        showEncouragement(true, 'رائع! وصلت كل الحروف بالصور بنجاح! 🌟');
+      }
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-3xl mx-auto animate-pop">
+          ${gameTopHeader('🔗 صل الحرف بالصورة', `${d.matchedIds.length} / 4`)}
+          <div class="bg-white border-4 border-emerald-300 rounded-[2rem] p-5 sm:p-7 shadow-xl space-y-5">
+            <p class="text-center font-extrabold text-slate-600 text-base sm:text-lg">
+              اضغط على الحرف من اليمين ثم اضغط على الصورة المناسبة له من اليسار!
+            </p>
+
+            <div class="grid grid-cols-2 gap-6 sm:gap-10">
+              <!-- Right Column: Letters -->
+              <div class="space-y-3">
+                ${d.letters.map(l => {
+                  const isMatched = d.matchedIds.includes(l.id);
+                  const isSelected = d.selectedLetterId === l.id;
+                  return `
+                    <button ${isMatched ? 'disabled' : ''} onclick="selectGame2Letter(${l.id})"
+                      class="btn-3d w-full py-4 rounded-3xl border-4 font-black text-5xl sm:text-6xl arabic-hero-letter transition-all
+                      ${isMatched ? 'bg-emerald-100 border-emerald-400 text-emerald-700 opacity-60' : isSelected ? 'bg-amber-200 border-amber-500 scale-105 shadow-lg' : 'bg-sky-50 border-sky-300 text-slate-800'}">
+                      ${l.char} ${isMatched ? '✅' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Left Column: Cartoon Pictures -->
+              <div class="space-y-3">
+                ${d.pictures.map(p => {
+                  const isMatched = d.matchedIds.includes(p.id);
+                  return `
+                    <button ${isMatched ? 'disabled' : ''} onclick="selectGame2Picture(${p.id})"
+                      class="btn-3d w-full py-3.5 px-3 rounded-3xl border-4 flex items-center justify-center gap-3 transition-all
+                      ${isMatched ? 'bg-emerald-100 border-emerald-400 opacity-60' : 'bg-amber-50 hover:bg-amber-100 border-amber-300'}">
+                      <span class="text-4xl sm:text-5xl">${p.emoji}</span>
+                      <span class="font-black text-lg sm:text-xl text-slate-800">${p.word}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${allMatched ? `
+              <div class="text-center pt-3">
+                <button onclick="startGame2_MatchLetterPicture()" class="btn-3d btn-emerald px-8 py-4 rounded-2xl font-black text-xl">
+                  جولة جديدة 🔄
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGame2Letter(id) {
+      playSoundEffect('pop');
+      const letter = ARABIC_LETTERS[id];
+      speakArabic(letter.name);
+      activeGameData.selectedLetterId = id;
+      renderGame2Board();
+    }
+
+    function selectGame2Picture(picId) {
+      const d = activeGameData;
+      if (d.selectedLetterId === null) {
+        showEncouragement(false, 'اختر حرفاً من العمود الأيمن أولاً! 👉');
+        return;
+      }
+      if (d.selectedLetterId === picId) {
+        d.matchedIds.push(picId);
+        d.selectedLetterId = null;
+        awardReward({ points: 10, letterId: picId });
+        playSoundEffect('success');
+        speakArabic(`أحسنت! ${ARABIC_LETTERS[picId].word}`);
+        renderGame2Board();
+      } else {
+        recordMistake(d.selectedLetterId);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+        d.selectedLetterId = null;
+        renderGame2Board();
+      }
+    }
+
+    /* GAME 3: ما أول حرف؟ */
+    function startGame3_FirstLetter(score = 0) {
+      const target = ARABIC_LETTERS[Math.floor(Math.random() * 28)];
+      const options = shuffleArray([target, ...shuffleArray(ARABIC_LETTERS.filter(l => l.id !== target.id)).slice(0, 3)]);
+
+      setTimeout(() => speakArabic(`ما أول حرف في كلمة ${target.word}؟`), 200);
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-2xl mx-auto animate-pop">
+          ${gameTopHeader('🦁 ما أول حرف؟', `النقاط: ${score}`)}
+          <div class="bg-white border-4 border-amber-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-5">
+            <div class="inline-flex flex-col items-center bg-amber-50 border-3 border-amber-200 px-10 py-5 rounded-3xl">
+              <span class="text-8xl mb-2 animate-float">${target.emoji}</span>
+              <button onclick="speakArabic('${target.word}')" class="btn-3d bg-white border-2 border-amber-300 px-4 py-1.5 rounded-full font-black text-2xl text-slate-800 flex items-center gap-2">
+                <span>🔊</span> ${target.word}
+              </button>
+            </div>
+            <h4 class="text-xl sm:text-2xl font-black text-slate-700">اختر الحرف الذي تبدأ به الكلمة:</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${options.map(opt => `
+                <button onclick="checkGame3(${opt.id}, ${target.id}, ${score})"
+                  class="btn-3d bg-sky-50 hover:bg-amber-100 border-4 border-sky-300 rounded-3xl py-5">
+                  <span class="arabic-hero-letter text-5xl sm:text-6xl font-black text-slate-800">${opt.char}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkGame3(chosenId, targetId, score) {
+      if (chosenId === targetId) {
+        awardReward({ points: 10, letterId: targetId });
+        showEncouragement(true);
+        setTimeout(() => startGame3_FirstLetter(score + 10), 900);
+      } else {
+        recordMistake(targetId);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    /* GAME 4: اسمع واختر الصوت */
+    function startGame4_ListenSound(score = 0) {
+      const target = ARABIC_LETTERS[Math.floor(Math.random() * 28)];
+      const options = shuffleArray([target, ...shuffleArray(ARABIC_LETTERS.filter(l => l.id !== target.id)).slice(0, 3)]);
+
+      setTimeout(() => speakArabic(`${target.sound} .. ${target.sound}`), 200);
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-2xl mx-auto animate-pop">
+          ${gameTopHeader('🎧 اسمع واختر الصوت', `النقاط: ${score}`)}
+          <div class="bg-white border-4 border-purple-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-6">
+            <div class="w-28 h-28 mx-auto rounded-full bg-purple-100 border-4 border-purple-300 flex items-center justify-center text-6xl animate-float">
+              🎧
+            </div>
+            <button onclick="speakArabic('${target.sound} .. ${target.sound}')" class="btn-3d btn-purple mx-auto px-8 py-4 rounded-3xl font-black text-2xl flex items-center gap-3">
+              <span>🔊</span> أعد سماع الصوت
+            </button>
+            <div class="grid grid-cols-2 gap-4">
+              ${options.map(opt => `
+                <button onclick="checkGame4(${opt.id}, ${target.id}, ${score})"
+                  class="btn-3d bg-purple-50 hover:bg-amber-100 border-4 border-purple-300 rounded-3xl py-6">
+                  <span class="arabic-hero-letter text-6xl font-black text-slate-800">${opt.char}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkGame4(chosenId, targetId, score) {
+      if (chosenId === targetId) {
+        awardReward({ points: 10, letterId: targetId });
+        showEncouragement(true);
+        setTimeout(() => startGame4_ListenSound(score + 10), 900);
+      } else {
+        recordMistake(targetId);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    /* GAME 5: تجميع الحروف (Word Builder) */
+    function startGame5_ArrangeLetters(score = 0) {
+      const item = SIMPLE_WORDS[Math.floor(Math.random() * SIMPLE_WORDS.length)];
+      const scrambled = shuffleArray(item.letters.map((ch, idx) => ({ ch, idx })));
+      activeGameData = {
+        item,
+        scrambled,
+        placed: [],
+        score
+      };
+      setTimeout(() => speakArabic(`كوّن كلمة ${item.word}`), 200);
+      renderGame5Board();
+    }
+
+    function renderGame5Board() {
+      const d = activeGameData;
+      const isComplete = d.placed.length === d.item.letters.length;
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-2xl mx-auto animate-pop">
+          ${gameTopHeader('🧩 تجميع الحروف', `النقاط: ${d.score}`)}
+          <div class="bg-white border-4 border-pink-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-6">
+            <div class="flex flex-col items-center">
+              <span class="text-7xl mb-2">${d.item.emoji}</span>
+              <button onclick="speakArabic('${d.item.word}')" class="btn-3d bg-pink-50 border-2 border-pink-300 px-5 py-1.5 rounded-full font-black text-2xl text-pink-900">
+                🔊 ${d.item.word}
+              </button>
+            </div>
+
+            <!-- Target Slots (RTL order) -->
+            <div class="flex justify-center gap-3">
+              ${d.item.letters.map((_, slotIdx) => {
+                const filled = d.placed[slotIdx];
+                return `
+                  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-4 border-dashed ${filled ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-slate-50'} flex items-center justify-center">
+                    <span class="arabic-hero-letter text-5xl sm:text-6xl font-black text-slate-800">${filled ? filled.ch : ''}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Scrambled Letter Tiles -->
+            <div class="flex justify-center gap-4 pt-2">
+              ${d.scrambled.map(tile => {
+                const alreadyUsed = d.placed.some(p => p.idx === tile.idx);
+                return `
+                  <button ${alreadyUsed ? 'disabled' : ''} onclick="pickGame5Tile(${tile.idx})"
+                    class="btn-3d w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-4 font-black text-5xl sm:text-6xl arabic-hero-letter
+                    ${alreadyUsed ? 'opacity-25 bg-slate-100 border-slate-200' : 'bg-amber-200 hover:bg-amber-300 border-amber-500 text-slate-900 shadow-lg'}">
+                    ${tile.ch}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${!isComplete && d.placed.length > 0 ? `
+              <button onclick="resetGame5Tiles()" class="text-sm font-extrabold text-rose-600 underline">
+                إعادة ترتيب البطاقات 🔄
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function pickGame5Tile(tileIdx) {
+      const d = activeGameData;
+      const expectedChar = d.item.letters[d.placed.length];
+      const chosenTile = d.scrambled.find(t => t.idx === tileIdx);
+
+      if (chosenTile.ch === expectedChar) {
+        playSoundEffect('pop');
+        d.placed.push(chosenTile);
+        if (d.placed.length === d.item.letters.length) {
+          awardReward({ stars: 1, points: 20 });
+          showEncouragement(true, `أحسنت! كوّنت كلمة (${d.item.word})! 🎉`);
+          speakArabic(`ممتاز يا بطل! ${d.item.word}`);
+          setTimeout(() => startGame5_ArrangeLetters(d.score + 20), 1300);
+        }
+        renderGame5Board();
+      } else {
+        showEncouragement(false, `ابحث عن حرف (${expectedChar}) أولاً يا بطل! 💪`);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    function resetGame5Tiles() {
+      activeGameData.placed = [];
+      renderGame5Board();
+    }
+
+    /* GAME 6: صندوق المفاجآت */
+    function startGame6_SurpriseBoxes(score = 0) {
+      const boxes = shuffleArray([...ARABIC_LETTERS]).slice(0, 6);
+      activeGameData = {
+        boxes,
+        openedIdx: null,
+        solvedIndices: [],
+        score
+      };
+      renderGame6Boxes();
+    }
+
+    function renderGame6Boxes() {
+      const d = activeGameData;
+      const activeLetter = d.openedIdx !== null ? d.boxes[d.openedIdx] : null;
+      const options = activeLetter
+        ? shuffleArray([activeLetter, ...shuffleArray(ARABIC_LETTERS.filter(l => l.id !== activeLetter.id)).slice(0, 3)])
+        : [];
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-3xl mx-auto animate-pop">
+          ${gameTopHeader('🎁 صندوق المفاجآت', `النقاط: ${d.score}`)}
+          <div class="bg-white border-4 border-orange-300 rounded-[2rem] p-6 shadow-xl space-y-6 text-center">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">
+              ${activeLetter ? `مفاجأة! ما الحرف الذي تبدأ به (${activeLetter.word})؟` : 'اضغط على أحد الصناديق السحرية لتفتحه! ✨'}
+            </h3>
+
+            <!-- 6 Mystery Gift Boxes -->
+            <div class="grid grid-cols-3 gap-4">
+              ${d.boxes.map((boxItem, idx) => {
+                const isSolved = d.solvedIndices.includes(idx);
+                const isOpened = d.openedIdx === idx;
+                return `
+                  <button ${isSolved ? 'disabled' : ''} onclick="openSurpriseBox(${idx})"
+                    class="btn-3d rounded-3xl p-5 border-4 flex flex-col items-center justify-center transition-all
+                    ${isSolved ? 'bg-emerald-100 border-emerald-400' : isOpened ? 'bg-amber-100 border-amber-500 scale-105' : 'bg-gradient-to-b from-orange-300 to-amber-400 border-orange-500 text-white shadow-lg'}">
+                    <span class="text-5xl sm:text-6xl mb-1">${isSolved || isOpened ? boxItem.emoji : '🎁'}</span>
+                    <span class="font-black text-sm sm:text-base ${isSolved || isOpened ? 'text-slate-800' : 'text-amber-950'}">
+                      ${isSolved ? `${boxItem.char} - ${boxItem.word}` : isOpened ? boxItem.word : `صندوق ${idx + 1}`}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Question Panel When Box Opens -->
+            ${activeLetter ? `
+              <div class="bg-amber-50 border-3 border-amber-300 rounded-3xl p-5 space-y-4 animate-pop">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  ${options.map(opt => `
+                    <button onclick="answerSurpriseBox(${opt.id})"
+                      class="btn-3d bg-white hover:bg-sky-100 border-4 border-amber-400 rounded-2xl py-4">
+                      <span class="arabic-hero-letter text-5xl font-black text-slate-800">${opt.char}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${d.solvedIndices.length === 6 ? `
+              <button onclick="startGame6_SurpriseBoxes(${d.score})" class="btn-3d btn-orange px-8 py-4 rounded-2xl font-black text-xl">
+                صناديق جديدة 🎁
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function openSurpriseBox(idx) {
+      playSoundEffect('star');
+      activeGameData.openedIdx = idx;
+      const item = activeGameData.boxes[idx];
+      speakArabic(`مفاجأة! ${item.word} .. ما أول حرف؟`);
+      renderGame6Boxes();
+    }
+
+    function answerSurpriseBox(chosenId) {
+      const d = activeGameData;
+      const target = d.boxes[d.openedIdx];
+      if (chosenId === target.id) {
+        d.solvedIndices.push(d.openedIdx);
+        d.openedIdx = null;
+        d.score += 15;
+        awardReward({ points: 15, letterId: target.id });
+        showEncouragement(true);
+        renderGame6Boxes();
+      } else {
+        recordMistake(target.id);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    /* GAME 7: أكمل الحرف الناقص */
+    function startGame7_MissingLetter(score = 0) {
+      const item = SIMPLE_WORDS[Math.floor(Math.random() * SIMPLE_WORDS.length)];
+      const missingPos = Math.floor(Math.random() * item.letters.length);
+      const targetChar = item.letters[missingPos];
+      const targetLetterObj = ARABIC_LETTERS.find(l => l.char === targetChar) || ARABIC_LETTERS[0];
+
+      const distractorChars = shuffleArray(ARABIC_LETTERS.filter(l => l.char !== targetChar))
+        .slice(0, 3)
+        .map(l => l.char);
+      const options = shuffleArray([targetChar, ...distractorChars]);
+
+      setTimeout(() => speakArabic(`أكمل الحرف الناقص في كلمة ${item.word}`), 200);
+
+      document.getElementById('app-container').innerHTML = `
+        <div class="max-w-2xl mx-auto animate-pop">
+          ${gameTopHeader('✏️ أكمل الحرف الناقص', `النقاط: ${score}`)}
+          <div class="bg-white border-4 border-sky-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-6">
+            <div class="inline-flex flex-col items-center bg-sky-50 border-3 border-sky-200 px-8 py-4 rounded-3xl">
+              <span class="text-7xl mb-2">${item.emoji}</span>
+              <button onclick="speakArabic('${item.word}')" class="btn-3d bg-white border-2 border-sky-300 px-4 py-1 rounded-full font-black text-lg text-sky-900">
+                🔊 اسمع الكلمة
+              </button>
+            </div>
+
+            <!-- Word Display with Missing Slot -->
+            <div class="flex justify-center items-center gap-3 text-5xl sm:text-6xl font-black text-slate-800">
+              ${item.letters.map((ch, idx) => idx === missingPos
+                ? `<span class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-100 border-4 border-dashed border-amber-500 inline-flex items-center justify-center text-amber-600">؟</span>`
+                : `<span class="px-2">${ch}</span>`
+              ).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              ${options.map(ch => `
+                <button onclick="checkGame7('${ch}', '${targetChar}', ${targetLetterObj.id}, ${score})"
+                  class="btn-3d bg-amber-50 hover:bg-emerald-100 border-4 border-amber-300 rounded-3xl py-5">
+                  <span class="arabic-hero-letter text-5xl sm:text-6xl font-black text-slate-800">${ch}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkGame7(chosenChar, targetChar, targetId, score) {
+      if (chosenChar === targetChar) {
+        awardReward({ points: 15, letterId: targetId });
+        showEncouragement(true);
+        setTimeout(() => startGame7_MissingLetter(score + 15), 900);
+      } else {
+        recordMistake(targetId);
+        showEncouragement(false);
+        speakArabic('حاول مرة تانية، أنت تقدر');
+      }
+    }
+
+    /*************************************************************************
+     * 11. VIEW 5: REVIEW & ADAPTIVE ASSESSMENT (مراجعة وتقييم الطفل)
+     *************************************************************************/
+    let reviewQuizState = null;
+
+    function renderReviewAssessment() {
+      const mistakeIds = Object.keys(state.mistakeLetters)
+        .map(Number)
+        .filter(id => state.mistakeLetters[id] > 0);
+
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white border-4 border-purple-300 rounded-3xl p-5 shadow-lg">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-purple-900 flex items-center gap-2">
+                <span>🎯</span> المراجعة والتقييم الذكي
+              </h2>
+              <p class="text-slate-600 font-bold text-sm sm:text-base">اختبر معلوماتك وراجع الحروف التي تحتاج إلى تدريب إضافي</p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-3d bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-extrabold text-slate-700">
+              🏠 الرئيسية
+            </button>
+          </div>
+
+          <!-- Letters Needing Extra Review -->
+          <div class="bg-white border-4 border-amber-300 rounded-[2rem] p-6 shadow-lg">
+            <h3 class="text-xl font-black text-amber-900 mb-3 flex items-center gap-2">
+              <span>📌</span> حروف للمراجعة السريعة (${mistakeIds.length})
+            </h3>
+            ${mistakeIds.length > 0 ? `
+              <div class="flex flex-wrap gap-3 mb-4">
+                ${mistakeIds.map(id => {
+                  const l = ARABIC_LETTERS[id];
+                  return `
+                    <button onclick="openLetterCard(${id})" class="btn-3d bg-amber-50 border-3 border-amber-400 px-4 py-2.5 rounded-2xl flex items-center gap-2">
+                      <span class="arabic-hero-letter text-3xl font-black text-rose-600">${l.char}</span>
+                      <span class="font-extrabold text-slate-700 text-sm">${l.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <p class="text-emerald-700 font-extrabold bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl">
+                ممتاز يا بطل! لا توجد حروف صعبة مسجلة حالياً 🌟
+              </p>
+            `}
+          </div>
+
+          <!-- Start Assessment Card -->
+          <div class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white rounded-[2rem] p-7 shadow-xl text-center space-y-4">
+            <div class="text-6xl">🏅</div>
+            <h3 class="text-2xl sm:text-3xl font-black">اختبار التقييم الشامل (8 أسئلة)</h3>
+            <p class="font-bold text-purple-100 max-w-lg mx-auto">
+              يتضمن أسئلة صوتية وبصرية وتمييز الحروف المتشابهة، ويعرض لك تقرير النجوم في النهاية!
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+              <button onclick="startAssessmentQuiz(false)" class="btn-3d btn-amber px-7 py-4 rounded-2xl font-black text-xl">
+                ابدأ التقييم الشامل 🚀
+              </button>
+              ${mistakeIds.length > 0 ? `
+                <button onclick="startAssessmentQuiz(true)" class="btn-3d btn-emerald px-7 py-4 rounded-2xl font-black text-xl">
+                  تدريب على حروفي الصعبة 🎯
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startAssessmentQuiz(focusMistakes = false) {
+      const mistakePool = Object.keys(state.mistakeLetters).map(Number).map(id => ARABIC_LETTERS[id]);
+      const sourcePool = (focusMistakes && mistakePool.length > 0) ? mistakePool : ARABIC_LETTERS;
+
+      const questions = [];
+      for (let i = 0; i < 8; i++) {
+        const target = sourcePool[i % sourcePool.length];
+        const options = shuffleArray([target, ...shuffleArray(ARABIC_LETTERS.filter(l => l.id !== target.id)).slice(0, 3)]);
+        questions.push({
+          target,
+          isAudio: i % 2 === 0,
+          options
+        });
+      }
+
+      reviewQuizState = {
+        questions: shuffleArray(questions),
+        idx: 0,
+        correct: 0,
+        missedInSession: []
+      };
+      renderReviewQuestion();
+    }
+
+    function renderReviewQuestion() {
+      const st = reviewQuizState;
+      const container = document.getElementById('app-container');
+
+      if (st.idx >= st.questions.length) {
+        const starsEarned = st.correct >= 7 ? 3 : st.correct >= 5 ? 2 : 1;
+        awardReward({ stars: starsEarned, points: st.correct * 15 });
+        state.gameScores.unshift({
+          title: 'تقييم الحروف',
+          score: `${st.correct}/${st.questions.length}`,
+          date: new Date().toLocaleDateString('ar-EG')
+        });
+        saveState();
+        triggerConfetti(35);
+
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white border-4 border-purple-400 rounded-[2rem] p-8 text-center shadow-2xl space-y-5 animate-pop">
+            <div class="text-6xl">${'⭐'.repeat(starsEarned)}</div>
+            <h2 class="text-3xl font-black text-purple-900">تقرير تقييم ${state.childName}</h2>
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+              <div class="text-4xl font-black text-emerald-600 mb-1">${st.correct} من ${st.questions.length}</div>
+              <div class="font-bold text-slate-600">حصلت على ${starsEarned} نجوم ذهبية!</div>
+            </div>
+            ${st.missedInSession.length > 0 ? `
+              <div class="text-right bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl">
+                <div class="font-black text-amber-900 mb-2">حروف يُنصح بمراجعتها:</div>
+                <div class="flex gap-2 flex-wrap">
+                  ${st.missedInSession.map(l => `<span class="bg-white border-2 border-amber-300 px-3 py-1 rounded-xl font-black text-2xl">${l.char}</span>`).join('')}
+                </div>
+              </div>
+            ` : `<p class="font-extrabold text-emerald-700">أداء رائع بدون أي أخطاء! 🏆</p>`}
+            <button onclick="renderReviewAssessment()" class="btn-3d btn-purple w-full py-4 rounded-2xl font-black text-xl">
+              العودة لصفحة المراجعة 🎯
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = st.questions[st.idx];
+      if (q.isAudio) setTimeout(() => speakArabic(`اختر حرف ${q.target.name}`), 200);
+      else setTimeout(() => speakArabic(`ما أول حرف في ${q.target.word}؟`), 200);
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5 animate-pop">
+          <div class="flex items-center justify-between bg-white border-3 border-purple-200 rounded-2xl p-4 shadow">
+            <button onclick="renderReviewAssessment()" class="font-extrabold text-slate-600">✕ إنهاء</button>
+            <span class="font-black text-purple-900">التقييم التفاعلي</span>
+            <span class="bg-purple-100 text-purple-900 px-3 py-1 rounded-full font-black text-sm">${st.idx + 1} / ${st.questions.length}</span>
+          </div>
+
+          <div class="bg-white border-4 border-purple-300 rounded-[2rem] p-6 sm:p-8 text-center shadow-xl space-y-6">
+            ${q.isAudio ? `
+              <h3 class="text-2xl font-black text-slate-800">استمع جيداً واختر الحرف الصحيح:</h3>
+              <button onclick="speakArabic('${q.target.name} .. ${q.target.sound}')" class="btn-3d btn-purple mx-auto px-8 py-4 rounded-3xl font-black text-2xl flex items-center gap-3">
+                <span>🔊</span> استمع للحرف
+              </button>
+            ` : `
+              <h3 class="text-2xl font-black text-slate-800">ما أول حرف في هذه الصورة؟</h3>
+              <div class="inline-flex flex-col items-center bg-amber-50 border-3 border-amber-200 px-8 py-4 rounded-3xl">
+                <span class="text-7xl mb-1">${q.target.emoji}</span>
+                <span class="text-2xl font-black text-slate-800">${q.target.word}</span>
+              </div>
+            `}
+
+            <div class="grid grid-cols-2 gap-4">
+              ${q.options.map(opt => `
+                <button onclick="submitReviewAnswer(${opt.id})"
+                  class="btn-3d bg-sky-50 hover:bg-amber-100 border-4 border-sky-300 rounded-3xl py-6">
+                  <span class="arabic-hero-letter text-6xl font-black text-slate-800">${opt.char}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitReviewAnswer(chosenId) {
+      const st = reviewQuizState;
+      const q = st.questions[st.idx];
+      if (chosenId === q.target.id) {
+        st.correct++;
+        // Clear mistake count if mastered in review
+        if (state.mistakeLetters[q.target.id]) {
+          state.mistakeLetters[q.target.id] = Math.max(0, state.mistakeLetters[q.target.id] - 1);
+          saveState();
+        }
+        showEncouragement(true);
+      } else {
+        recordMistake(q.target.id);
+        if (!st.missedInSession.some(x => x.id === q.target.id)) {
+          st.missedInSession.push(q.target);
+        }
+        showEncouragement(false, `الإجابة الصحيحة هي حرف (${q.target.char}) 🌟`);
+      }
+      st.idx++;
+      setTimeout(() => renderReviewQuestion(), 1000);
+    }
+
+    /*************************************************************************
+     * 12. VIEW 6: ACHIEVEMENTS & BADGES (لوحة الإنجازات)
+     *************************************************************************/
+    function renderAchievements() {
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white border-4 border-orange-300 rounded-3xl p-5 shadow-lg">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-orange-900 flex items-center gap-2">
+                <span>🏆</span> لوحة إنجازات ${state.childName}
+              </h2>
+              <p class="text-slate-600 font-bold text-sm sm:text-base">اجمع الشارات الذهبية وأكمل شجرة الحروف!</p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-3d bg-slate-100 border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-extrabold text-slate-700">
+              🏠 الرئيسية
+            </button>
+          </div>
+
+          <!-- Stats Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-amber-100 border-3 border-amber-300 rounded-3xl p-4 text-center">
+              <div class="text-4xl mb-1">⭐</div>
+              <div class="text-3xl font-black text-amber-900">${state.stars}</div>
+              <div class="font-extrabold text-amber-800 text-sm">نجمة مكتسبة</div>
+            </div>
+            <div class="bg-emerald-100 border-3 border-emerald-300 rounded-3xl p-4 text-center">
+              <div class="text-4xl mb-1">💎</div>
+              <div class="text-3xl font-black text-emerald-900">${state.points}</div>
+              <div class="font-extrabold text-emerald-800 text-sm">نقطة ذكية</div>
+            </div>
+            <div class="bg-sky-100 border-3 border-sky-300 rounded-3xl p-4 text-center">
+              <div class="text-4xl mb-1">🔤</div>
+              <div class="text-3xl font-black text-sky-900">${state.learnedLetters.length} / 28</div>
+              <div class="font-extrabold text-sky-800 text-sm">حرف متعلَّم</div>
+            </div>
+            <div class="bg-pink-100 border-3 border-pink-300 rounded-3xl p-4 text-center">
+              <div class="text-4xl mb-1">✍️</div>
+              <div class="text-3xl font-black text-pink-900">${state.tracedLetters.length} / 28</div>
+              <div class="font-extrabold text-pink-800 text-sm">حرف مكتوب</div>
+            </div>
+          </div>
+
+          <!-- Badges Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${BADGES.map(b => {
+              const earned = b.check(state);
+              return `
+                <div class="border-4 rounded-3xl p-5 flex items-center gap-4 ${earned ? 'bg-white border-amber-400 shadow-lg' : 'bg-slate-100/80 border-slate-200 opacity-65'}">
+                  <div class="w-16 h-16 rounded-2xl ${earned ? 'bg-amber-100' : 'bg-slate-200'} flex items-center justify-center text-4xl flex-shrink-0">
+                    ${earned ? b.icon : '🔒'}
+                  </div>
+                  <div>
+                    <h4 class="font-black text-lg text-slate-800">${b.title}</h4>
+                    <p class="text-xs font-bold text-slate-600">${b.desc}</p>
+                    <span class="inline-block mt-1.5 text-xs font-black px-2.5 py-0.5 rounded-full ${earned ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500'}">
+                      ${earned ? 'مفتوحة ✨' : 'قيد الإنجاز'}
+                    </span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 13. VIEW 7: PARENT DASHBOARD (لوحة تحكم ولي الأمر)
+     *************************************************************************/
+    function renderParentDashboard() {
+      const minutes = Math.floor((state.studySeconds || 0) / 60);
+      const seconds = (state.studySeconds || 0) % 60;
+      const unlearned = ARABIC_LETTERS.filter(l => !state.learnedLetters.includes(l.id));
+      const weakLetters = ARABIC_LETTERS.filter(l => (state.mistakeLetters[l.id] || 0) > 0);
+
+      const container = document.getElementById('app-container');
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-800 text-white rounded-3xl p-5 shadow-lg">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black flex items-center gap-2">
+                <span>🛡️</span> لوحة متابعة ولي الأمر
+              </h2>
+              <p class="text-slate-300 font-bold text-sm">تقرير شامل لتقدم الطفل: ${state.childName}</p>
+            </div>
+            <button onclick="navigateTo('home')" class="btn-3d bg-white text-slate-900 px-4 py-2.5 rounded-2xl font-extrabold">
+              العودة لواجهة الطفل 🦁
+            </button>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow">
+              <div class="text-sm font-bold text-slate-500">الحروف المتقنة</div>
+              <div class="text-3xl font-black text-emerald-600 mt-1">${state.learnedLetters.length} / 28</div>
+            </div>
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow">
+              <div class="text-sm font-bold text-slate-500">المستويات المكتملة</div>
+              <div class="text-3xl font-black text-sky-600 mt-1">${state.completedLevels.length} / 6</div>
+            </div>
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow">
+              <div class="text-sm font-bold text-slate-500">وقت التعلم النشط</div>
+              <div class="text-3xl font-black text-amber-600 mt-1">${minutes} د ${seconds} ث</div>
+            </div>
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow">
+              <div class="text-sm font-bold text-slate-500">إجمالي النقاط والنجوم</div>
+              <div class="text-3xl font-black text-purple-600 mt-1">${state.points} 💎 | ${state.stars} ⭐</div>
+            </div>
+          </div>
+
+          <!-- Letters Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white border-2 border-emerald-200 rounded-3xl p-5 shadow">
+              <h3 class="font-black text-lg text-emerald-800 mb-3">✅ الحروف التي تعلمها الطفل (${state.learnedLetters.length})</h3>
+              <div class="flex flex-wrap gap-2">
+                ${state.learnedLetters.length > 0
+                  ? state.learnedLetters.map(id => `<span class="bg-emerald-100 text-emerald-900 font-black text-xl px-3.5 py-1.5 rounded-xl">${ARABIC_LETTERS[id].char}</span>`).join('')
+                  : '<span class="text-slate-500 font-bold text-sm">لم يتم إتمام أي حرف بعد.</span>'}
+              </div>
+            </div>
+
+            <div class="bg-white border-2 border-rose-200 rounded-3xl p-5 shadow">
+              <h3 class="font-black text-lg text-rose-800 mb-3">📌 حروف تحتاج لمراجعة إضافية (${weakLetters.length})</h3>
+              <div class="flex flex-wrap gap-2">
+                ${weakLetters.length > 0
+                  ? weakLetters.map(l => `<span class="bg-rose-100 text-rose-900 font-black text-xl px-3.5 py-1.5 rounded-xl">${l.char} (${state.mistakeLetters[l.id]} أخطاء)</span>`).join('')
+                  : '<span class="text-emerald-700 font-bold text-sm">لا توجد أخطاء متكررة مسجلة.</span>'}
+              </div>
+              <h4 class="font-bold text-sm text-slate-500 mt-4 mb-2">حروف لم يزرها الطفل بعد (${unlearned.length}):</h4>
+              <div class="flex flex-wrap gap-1.5">
+                ${unlearned.map(l => `<span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-1 rounded-lg text-sm">${l.char}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Quiz/Level Results -->
+          <div class="bg-white border-2 border-slate-200 rounded-3xl p-5 shadow">
+            <h3 class="font-black text-lg text-slate-800 mb-3">📊 سجل نتائج الاختبارات والمستويات</h3>
+            ${state.gameScores.length > 0 ? `
+              <div class="divide-y divide-slate-100">
+                ${state.gameScores.slice(0, 8).map(item => `
+                  <div class="py-2.5 flex justify-between items-center font-bold text-sm sm:text-base">
+                    <span class="text-slate-800">${item.title}</span>
+                    <span class="text-emerald-700 font-black">${item.score}</span>
+                    <span class="text-slate-400 text-xs">${item.date}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<p class="text-slate-500 font-bold text-sm">لم يتم إجراء اختبارات بعد.</p>'}
+          </div>
+
+          <!-- Reset Progress Section -->
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="font-black text-rose-900">إعادة ضبط تقدم الطفل</h4>
+              <p class="text-xs font-bold text-rose-700">سيؤدي هذا إلى مسح جميع النجوم والنقاط والحروف المحفوظة والبدء من الصفر.</p>
+            </div>
+            <button id="reset-progress-btn" onclick="handleResetProgress()" class="btn-3d bg-rose-600 text-white px-5 py-3 rounded-2xl font-black text-sm whitespace-nowrap">
+              إعادة ضبط البيانات 🗑️
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    let confirmResetStep = false;
+    function handleResetProgress() {
+      const btn = document.getElementById('reset-progress-btn');
+      if (!confirmResetStep) {
+        confirmResetStep = true;
+        btn.textContent = 'اضغط مرة أخرى للتأكيد النهائي ⚠️';
+        btn.classList.add('animate-wiggle');
+        setTimeout(() => {
+          confirmResetStep = false;
+          if (btn) btn.textContent = 'إعادة ضبط البيانات 🗑️';
+        }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...DEFAULT_STATE };
+      saveState();
+      confirmResetStep = false;
+      showEncouragement(true, 'تمت إعادة ضبط التقدم بنجاح');
+      navigateTo('home');
+    }
+
+    /*************************************************************************
+     * 14. UTILITY HELPERS & INITIAL BOOT
+     *************************************************************************/
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderUI();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
